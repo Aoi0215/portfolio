@@ -40,54 +40,13 @@
           }
         });
       },
-      { rootMargin: '-30% 0px -55% 0px' }
+      { rootMargin: '-25% 0px -55% 0px' }
     );
 
     sections.forEach((sec) => activeObserver.observe(sec));
   }
 
-  // 3. Scroll Reveal
-  const revealEls = Array.from(document.querySelectorAll('.reveal'));
-  if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08 }
-    );
-    revealEls.forEach((el) => revealObserver.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-  }
-
-  // 4. Tabs inside Challenges / Learnings Boxes
-  document.querySelectorAll('[data-tabs]').forEach((container) => {
-    const buttons = Array.from(container.querySelectorAll('.tab-btn'));
-    const panels = Array.from(container.querySelectorAll('.tab-panel'));
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.getAttribute('aria-controls');
-        buttons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        panels.forEach((panel) => {
-          const show = panel.id === targetId;
-          panel.classList.toggle('active', show);
-          panel.hidden = !show;
-        });
-      });
-    });
-  });
-
-  // 5. Lightbox for all .zoomable images
+  // 3. Lightbox for all .zoomable images
   const zoomTriggers = Array.from(document.querySelectorAll('.zoomable'));
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
