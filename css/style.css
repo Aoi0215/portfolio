@@ -45,7 +45,13 @@ button {
   font-family: inherit;
 }
 
-h1, h2, h3, h4, p, ul, figure {
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+figure {
   margin: 0;
 }
 
@@ -149,10 +155,22 @@ ul {
 /* =========================================================
    Shared Slide Canvas & Typography
    ========================================================= */
+
+body {
+  background: #2b2b2b;
+  /* スライド間の背景色 */
+}
+
 .slide {
+  max-width: 1280px;
+  margin: 0 auto clamp(16px, 2.8vw, 20px);
   background: var(--bg-paper);
   border-bottom: 1px solid rgba(64, 64, 64, 0.12);
   overflow-x: clip;
+}
+
+.slide:first-of-type {
+  margin-top: clamp(16px, 2.8vw, 20px);
 }
 
 .slide-stage {
@@ -692,6 +710,7 @@ ul {
    Desktop Coordinate-Locked Slides (>= 960px)
    ========================================================= */
 @media (min-width: 960px) {
+
   .stage-01,
   .stage-02,
   .stage-03,

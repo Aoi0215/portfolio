@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>鈴木 蒼（Aoi Suzuki）| Portfolio</title>
-  <meta name="description" content="早稲田大学 先進理工学部 応用物理学科 鈴木蒼のポートフォリオ。Python・物体検出AIによる来場者数カウント自動化、Unity物理パズル「Phyzmo」、第73回理工展連絡会副代表での取り組み、Unityエフェクト集を掲載。">
+  <meta name="description"
+    content="早稲田大学 先進理工学部 応用物理学科 鈴木蒼のポートフォリオ。Python・物体検出AIによる来場者数カウント自動化、Unity物理パズル「Phyzmo」、第73回理工展連絡会副代表での取り組み、Unityエフェクト集を掲載。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
   <a class="skip-link" href="#profile">メインコンテンツへ移動</a>
 
@@ -18,7 +21,8 @@
     <div class="header-inner">
       <a href="#cover" class="brand">鈴木 蒼 | Portfolio</a>
 
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="メニューを開く" aria-expanded="false"
+        aria-controls="site-nav">
         <span></span>
         <span></span>
         <span></span>
@@ -35,8 +39,44 @@
     </div>
   </header>
 
+  <!-- Slide 1: 自己紹介 -->
+  <section id="profile" class="slide slide-02" aria-labelledby="heading-profile">
+    <div class="slide-stage stage-02">
+      <div class="s02-photo">
+        <img src="assets/images/profile-torn.webp" alt="鈴木 蒼のプロフィール写真" width="1073" height="1108">
+      </div>
+
+      <div class="s02-content">
+        <h2 id="heading-profile" class="s02-heading">自己紹介</h2>
+        <p class="s02-name">鈴木 蒼（すずき あおい）</p>
+
+        <ul class="s02-list">
+          <li>
+            ・早稲田大学理工学部の学園祭運営サークル<br>
+            『<a href="https://www.rikoten.com/" target="_blank" rel="noopener noreferrer" class="doc-link">理工展連絡会</a>』で
+            副代表 / ゲーム制作部門に所属<br>
+            （現在はOB）
+          </li>
+          <li>・<span class="u-strong">2022年8月</span>に初めてPythonを知る</li>
+          <li>・<span class="u-strong">2024年5月</span>に初めてUnityを知る</li>
+          <li>・<span class="u-strong">2025年7月</span>から『<a href="https://www.qia.co.jp/" target="_blank"
+              rel="noopener noreferrer" class="doc-link">株式会社qia</a>』で長期インターン</li>
+        </ul>
+
+        <h3 class="s02-topics-title">トピック（本資料の掲載内容）</h3>
+        <div class="outline-box s02-topics-box">
+          <ul>
+            <li>・<a href="#counter" class="topic-jump">来場者数カウント自動化</a></li>
+            <li>・<a href="#phyzmo" class="topic-jump">物理シミュレーションパズル「Phyzmo」</a></li>
+            <li>・<a href="#rikoten" class="topic-jump">第73回理工展連絡会 副代表</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <main>
-    <!-- Slide 1: 表紙 -->
+    <!-- Slide 2: 差し込み画像 -->
     <section id="cover" class="slide slide-01" aria-label="表紙">
       <div class="slide-stage stage-01">
         <div class="cover-quad" aria-hidden="true">
@@ -46,6 +86,7 @@
           <img src="assets/images/cover-br.webp" alt="" class="quad-img quad-br">
         </div>
 
+        <!--
         <div class="cover-overlay">
           <div class="cover-name-block">
             <div class="cover-ruby">
@@ -62,40 +103,8 @@
             <p>GitHub：<a href="https://github.com/Aoi0215" target="_blank" rel="noopener noreferrer">github.com/Aoi0215 ↗</a></p>
           </div>
         </div>
-      </div>
-    </section>
+        -->
 
-    <!-- Slide 2: 自己紹介 -->
-    <section id="profile" class="slide slide-02" aria-labelledby="heading-profile">
-      <div class="slide-stage stage-02">
-        <div class="s02-photo">
-          <img src="assets/images/profile-torn.webp" alt="鈴木 蒼のプロフィール写真" width="1073" height="1108">
-        </div>
-
-        <div class="s02-content">
-          <h2 id="heading-profile" class="s02-heading">自己紹介</h2>
-          <p class="s02-name">鈴木 蒼（すずき あおい）</p>
-
-          <ul class="s02-list">
-            <li>
-              ・早稲田大学理工学部の学園祭運営サークル<br>
-              『<a href="https://www.rikoten.com/" target="_blank" rel="noopener noreferrer" class="doc-link">理工展連絡会</a>』で 副代表 / ゲーム制作部門に所属<br>
-              （現在はOB）
-            </li>
-            <li>・<span class="u-strong">2022年8月</span>に初めてPythonを知る</li>
-            <li>・<span class="u-strong">2024年5月</span>に初めてUnityを知る</li>
-            <li>・<span class="u-strong">2025年7月</span>から『<a href="https://www.qia.co.jp/" target="_blank" rel="noopener noreferrer" class="doc-link">株式会社qia</a>』で長期インターン</li>
-          </ul>
-
-          <h3 class="s02-topics-title">トピック（本資料の掲載内容）</h3>
-          <div class="outline-box s02-topics-box">
-            <ul>
-              <li>・<a href="#counter" class="topic-jump">来場者数カウント自動化</a></li>
-              <li>・<a href="#phyzmo" class="topic-jump">物理シミュレーションパズル「Phyzmo」</a></li>
-              <li>・<a href="#rikoten" class="topic-jump">第73回理工展連絡会 副代表</a></li>
-            </ul>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -103,17 +112,20 @@
     <section id="counter" class="slide slide-03" aria-labelledby="heading-counter">
       <div class="slide-stage stage-03">
         <div class="s03-photos">
-          <button type="button" class="zoomable s03-pic s03-pic-left" data-src="assets/images/counter-station.webp" data-caption="駅直結口でのカウント映像（ROIと青色軌跡）">
+          <button type="button" class="zoomable s03-pic s03-pic-left" data-src="assets/images/counter-station.webp"
+            data-caption="駅直結口でのカウント映像（ROIと青色軌跡）">
             <img src="assets/images/counter-station.webp" alt="駅直結口のカウント映像" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
 
-          <button type="button" class="zoomable s03-pic s03-pic-mid" data-src="assets/images/counter-meiji.webp" data-caption="明治門でのカウント映像（一般来場者とスタッフの識別）">
+          <button type="button" class="zoomable s03-pic s03-pic-mid" data-src="assets/images/counter-meiji.webp"
+            data-caption="明治門でのカウント映像（一般来場者とスタッフの識別）">
             <img src="assets/images/counter-meiji.webp" alt="明治門のカウント映像" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
 
-          <button type="button" class="zoomable s03-pic s03-pic-right" data-src="assets/images/counter-rig-s3.webp" data-caption="現地に設置したカウント機材（スマホ・モバ充・固定具）">
+          <button type="button" class="zoomable s03-pic s03-pic-right" data-src="assets/images/counter-rig-s3.webp"
+            data-caption="現地に設置したカウント機材（スマホ・モバ充・固定具）">
             <img src="assets/images/counter-rig-s3.webp" alt="カウント機材（スマホ・モバ充・固定具）" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
@@ -139,7 +151,8 @@
 
         <div class="s04-grid">
           <div class="s04-media">
-            <button type="button" class="zoomable white-shadow-frame" data-src="assets/images/counter-map.webp" data-caption="西早稲田キャンパス 3門の設置位置と運用構成">
+            <button type="button" class="zoomable white-shadow-frame" data-src="assets/images/counter-map.webp"
+              data-caption="西早稲田キャンパス 3門の設置位置と運用構成">
               <img src="assets/images/counter-map.webp" alt="西早稲田キャンパス 3門配置計画マップ" loading="lazy">
               <span class="zoom-badge">拡大</span>
             </button>
@@ -155,7 +168,8 @@
               <ul class="dot-list">
                 <li>・AIの物体検出技術「YOLO」と、高精度な追跡技術「ByteTrack」を組み合わせ、 Pythonでリアルタイム人数カウンターを実装。</li>
                 <li>・カメラ（スマホ）で取得した画像データを、WiFi経由でデスクトップPCに送信し一括処理。</li>
-                <li>・<a href="https://www.rikoten.com/" target="_blank" rel="noopener noreferrer" class="doc-link">第73回理工展</a>（2026年11月7日/8日）で、手動カウントと並行して実運用。</li>
+                <li>・<a href="https://www.rikoten.com/" target="_blank" rel="noopener noreferrer"
+                    class="doc-link">第73回理工展</a>（2026年11月7日/8日）で、手動カウントと並行して実運用。</li>
               </ul>
             </div>
 
@@ -166,7 +180,8 @@
     </section>
 
     <!-- Slide 5: 苦労したポイント（来場者カウント） -->
-    <section id="counter-challenges" class="slide slide-05 editorial-slide" aria-labelledby="heading-counter-challenges">
+    <section id="counter-challenges" class="slide slide-05 editorial-slide"
+      aria-labelledby="heading-counter-challenges">
       <div class="slide-stage editorial-stage">
         <h2 id="heading-counter-challenges" class="slide-h2">苦労したポイント</h2>
 
@@ -190,7 +205,8 @@
             </div>
 
             <figure class="challenge-figure">
-              <button type="button" class="zoomable rounded-shot" data-src="assets/images/counter-staff-filter.webp" data-caption="スタッフ（オレンジ色軌跡）は一般来場者（水色軌跡）と区別される">
+              <button type="button" class="zoomable rounded-shot" data-src="assets/images/counter-staff-filter.webp"
+                data-caption="スタッフ（オレンジ色軌跡）は一般来場者（水色軌跡）と区別される">
                 <img src="assets/images/counter-staff-filter.webp" alt="スタッフと来場者の軌跡分離画面" loading="lazy">
                 <span class="zoom-badge">拡大</span>
               </button>
@@ -221,7 +237,8 @@
             </div>
 
             <figure class="challenge-figure s05-misdetect-wrap">
-              <button type="button" class="zoomable rounded-shot has-overlay-pill" data-src="assets/images/counter-misdetect.webp" data-caption="暖色系の服を着た一般来場者へのスタッフ除外ロジック誤適用">
+              <button type="button" class="zoomable rounded-shot has-overlay-pill"
+                data-src="assets/images/counter-misdetect.webp" data-caption="暖色系の服を着た一般来場者へのスタッフ除外ロジック誤適用">
                 <img src="assets/images/counter-misdetect.webp" alt="スタッフ除外ロジックの誤適用例" loading="lazy">
                 <span class="overlay-pill pill-top-right">・スタッフ除外ロジックの誤適用</span>
                 <span class="zoom-badge">拡大</span>
@@ -245,7 +262,8 @@
             <h2 id="heading-counter-video" class="slide-h2 s06-title">映像はこちら</h2>
 
             <div class="s06-link-box">
-              <a href="https://drive.google.com/file/d/1fvFxKvdmcNxlDytyOTTFe9WixachoOoF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="doc-link break-url">
+              <a href="https://drive.google.com/file/d/1fvFxKvdmcNxlDytyOTTFe9WixachoOoF/view?usp=sharing"
+                target="_blank" rel="noopener noreferrer" class="doc-link break-url">
                 https://drive.google.com/file/d/1fvFxKvdmcNxlDytyOTTFe9WixachoOoF/view?usp=sharing
               </a>
               <p class="s06-drive-note">※Googleドライブが開きます</p>
@@ -260,7 +278,9 @@
             <div class="s06-video-card">
               <video controls playsinline preload="metadata" poster="assets/images/counter-video-poster.webp">
                 <source src="assets/video/counter-demo.mp4" type="video/mp4">
-                お使いのブラウザは動画再生に対応していません。<a href="https://drive.google.com/file/d/1fvFxKvdmcNxlDytyOTTFe9WixachoOoF/view?usp=sharing" target="_blank" rel="noopener noreferrer">Googleドライブから視聴する</a>
+                お使いのブラウザは動画再生に対応していません。<a
+                  href="https://drive.google.com/file/d/1fvFxKvdmcNxlDytyOTTFe9WixachoOoF/view?usp=sharing"
+                  target="_blank" rel="noopener noreferrer">Googleドライブから視聴する</a>
               </video>
             </div>
           </div>
@@ -284,7 +304,8 @@
 
         <!-- Bubble 1: Top Right -->
         <div class="s07-bubble-wrap s07-b1-wrap">
-          <button type="button" class="zoomable s07-bubble s07-b1" data-src="assets/images/phyzmo-1.webp" data-caption="Phyzmo：ギミック活用の立体パズル">
+          <button type="button" class="zoomable s07-bubble s07-b1" data-src="assets/images/phyzmo-1.webp"
+            data-caption="Phyzmo：ギミック活用の立体パズル">
             <img src="assets/images/phyzmo-s7-1.webp" alt="Phyzmo ギミック活用の立体パズル" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
@@ -294,7 +315,8 @@
 
         <!-- Bubble 2: Bottom Center -->
         <div class="s07-bubble-wrap s07-b2-wrap">
-          <button type="button" class="zoomable s07-bubble s07-b2" data-src="assets/images/phyzmo-2.webp" data-caption="Phyzmo：多彩なステージ＆Creativeモード">
+          <button type="button" class="zoomable s07-bubble s07-b2" data-src="assets/images/phyzmo-2.webp"
+            data-caption="Phyzmo：多彩なステージ＆Creativeモード">
             <img src="assets/images/phyzmo-s7-2.webp" alt="Phyzmo 多彩なステージ＆Creativeモード" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
@@ -304,7 +326,8 @@
 
         <!-- Bubble 3: Bottom Left -->
         <div class="s07-bubble-wrap s07-b3-wrap">
-          <button type="button" class="zoomable s07-bubble s07-b3" data-src="assets/images/phyzmo-3.webp" data-caption="Phyzmo：ブロック操作＆物理演算">
+          <button type="button" class="zoomable s07-bubble s07-b3" data-src="assets/images/phyzmo-3.webp"
+            data-caption="Phyzmo：ブロック操作＆物理演算">
             <img src="assets/images/phyzmo-s7-3.webp" alt="Phyzmo ブロック操作＆物理演算" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
@@ -345,27 +368,32 @@
             <p><span class="u-label">制作期間</span>： 2025年4月～ 2025年11月</p>
             <p>
               <span class="u-label">ストアページ</span>：
-              <a href="https://apps.apple.com/jp/app/phyzmo/id6753889245" target="_blank" rel="noopener noreferrer" class="doc-link">App Store</a>
+              <a href="https://apps.apple.com/jp/app/phyzmo/id6753889245" target="_blank" rel="noopener noreferrer"
+                class="doc-link">App Store</a>
               /
-              <a href="https://play.google.com/store/apps/details?id=com.rikoten.physicssimulation" target="_blank" rel="noopener noreferrer" class="doc-link">Google Play</a>
+              <a href="https://play.google.com/store/apps/details?id=com.rikoten.physicssimulation" target="_blank"
+                rel="noopener noreferrer" class="doc-link">Google Play</a>
             </p>
           </div>
         </div>
 
         <div class="s08-visuals">
-          <button type="button" class="zoomable s08-bubble s08-b1" data-src="assets/images/phyzmo-stages.webp" data-caption="Phyzmo：多彩なステージ選択画面">
+          <button type="button" class="zoomable s08-bubble s08-b1" data-src="assets/images/phyzmo-stages.webp"
+            data-caption="Phyzmo：多彩なステージ選択画面">
             <img src="assets/images/phyzmo-s8-stages.webp" alt="Phyzmo ステージ選択画面" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
 
-          <button type="button" class="zoomable s08-bubble s08-b2" data-src="assets/images/phyzmo-play.webp" data-caption="Phyzmo：ギミック配置中のプレイ画面">
+          <button type="button" class="zoomable s08-bubble s08-b2" data-src="assets/images/phyzmo-play.webp"
+            data-caption="Phyzmo：ギミック配置中のプレイ画面">
             <img src="assets/images/phyzmo-s8-play.webp" alt="Phyzmo ギミック配置プレイ画面" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
 
           <img src="assets/images/ring-22.webp" alt="" class="ring-overlay s08-ring22" aria-hidden="true">
 
-          <button type="button" class="zoomable phone-frame s08-phone" data-src="assets/images/phyzmo-3.webp" data-caption="Phyzmo：ゲーム画面と半透明UI">
+          <button type="button" class="zoomable phone-frame s08-phone" data-src="assets/images/phyzmo-3.webp"
+            data-caption="Phyzmo：ゲーム画面と半透明UI">
             <span class="phone-speaker" aria-hidden="true"></span>
             <img src="assets/images/phyzmo-3.webp" alt="Phyzmo スマホプレイ画面" loading="lazy">
             <span class="zoom-badge">拡大</span>
@@ -399,7 +427,8 @@
             </div>
 
             <div class="challenge-figure">
-              <button type="button" class="zoomable phone-frame s09-phone" data-src="assets/images/phyzmo-gear-ui.webp" data-caption="実行中は背景の歯車が回って状態を直感的に伝達">
+              <button type="button" class="zoomable phone-frame s09-phone" data-src="assets/images/phyzmo-gear-ui.webp"
+                data-caption="実行中は背景の歯車が回って状態を直感的に伝達">
                 <span class="phone-speaker" aria-hidden="true"></span>
                 <img src="assets/images/phyzmo-gear-ui.webp" alt="Phyzmoの実行中歯車アニメーションUI" loading="lazy">
                 <span class="overlay-pill pill-light-bottom-right">・実行中は背景の歯車が回る</span>
@@ -427,7 +456,8 @@
             </div>
 
             <div class="challenge-figure s09-ref-wrap">
-              <button type="button" class="zoomable rounded-shot has-overlay-pill" data-src="assets/images/phyzmo-ref-ui.webp" data-caption="参考にした『ポケモンSV』の半透明UI設計">
+              <button type="button" class="zoomable rounded-shot has-overlay-pill"
+                data-src="assets/images/phyzmo-ref-ui.webp" data-caption="参考にした『ポケモンSV』の半透明UI設計">
                 <img src="assets/images/phyzmo-ref-ui.webp" alt="参考にした『ポケモンSV』のUI設計" loading="lazy">
                 <span class="overlay-pill pill-bottom-right">・参考にした『ポケモンSV』のUI設計</span>
                 <span class="zoom-badge">拡大</span>
@@ -442,12 +472,14 @@
     <section id="rikoten" class="slide slide-10" aria-labelledby="heading-rikoten">
       <div class="slide-stage stage-10">
         <div class="s10-right-visuals">
-          <button type="button" class="zoomable s10-bg-pic s10-pic-top" data-src="assets/images/guidemap-outer.webp" data-caption="第73回理工展 公式ガイドマップ（外面）">
+          <button type="button" class="zoomable s10-bg-pic s10-pic-top" data-src="assets/images/guidemap-outer.webp"
+            data-caption="第73回理工展 公式ガイドマップ（外面）">
             <img src="assets/images/rikoten-s10-map.webp" alt="第73回理工展 公式ガイドマップ プレビュー" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
 
-          <button type="button" class="zoomable s10-bg-pic s10-pic-bottom" data-src="assets/images/report-chart.webp" data-caption="反省フォーム報告書 自動集計グラフ例">
+          <button type="button" class="zoomable s10-bg-pic s10-pic-bottom" data-src="assets/images/report-chart.webp"
+            data-caption="反省フォーム報告書 自動集計グラフ例">
             <img src="assets/images/rikoten-s10-chart.webp" alt="反省フォーム報告書 グラフプレビュー" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
@@ -467,7 +499,9 @@
 
           <div class="s10-meta editorial-meta">
             <p><span class="u-label">組織・役職</span>：早稲田大学 理工展連絡会 副代表</p>
-            <p><span class="u-label">開催内容</span>：<a href="https://www.rikoten.com/" target="_blank" rel="noopener noreferrer" class="doc-link">第73回理工展</a>（2026年11月7日・8日 /<br class="pc-br"> 西早稲田キャンパス、約90企画）</p>
+            <p><span class="u-label">開催内容</span>：<a href="https://www.rikoten.com/" target="_blank"
+                rel="noopener noreferrer" class="doc-link">第73回理工展</a>（2026年11月7日・8日 /<br class="pc-br">
+              西早稲田キャンパス、約90企画）</p>
 
             <div class="meta-block">
               <p><span class="u-label">取り組み内容</span>：<br>通常業務に加え、</p>
@@ -508,7 +542,8 @@
 
         <div class="s11-gallery">
           <figure class="s11-fig">
-            <button type="button" class="zoomable white-card-shot" data-src="assets/images/guidemap-outer.webp" data-caption="第73回理工展 公式ガイドマップ（外面）">
+            <button type="button" class="zoomable white-card-shot" data-src="assets/images/guidemap-outer.webp"
+              data-caption="第73回理工展 公式ガイドマップ（外面）">
               <img src="assets/images/guidemap-outer.webp" alt="公式ガイドマップ 外面" loading="lazy">
               <span class="zoom-badge">拡大</span>
             </button>
@@ -516,7 +551,8 @@
           </figure>
 
           <figure class="s11-fig">
-            <button type="button" class="zoomable white-card-shot" data-src="assets/images/guidemap-inner.webp" data-caption="第73回理工展 公式ガイドマップ（内面）">
+            <button type="button" class="zoomable white-card-shot" data-src="assets/images/guidemap-inner.webp"
+              data-caption="第73回理工展 公式ガイドマップ（内面）">
               <img src="assets/images/guidemap-inner.webp" alt="公式ガイドマップ 内面" loading="lazy">
               <span class="zoom-badge">拡大</span>
             </button>
@@ -538,7 +574,8 @@
               例年内部反省フォームの回答がうまく活用されていないという課題から、Pythonを用いて報告書の自動作成スクリプトを作成。情報を活用しやすい形に整理したうえでサークル全体に公開しました。
             </p>
             <p class="s12-pdf-row">
-              <a href="assets/docs/reflection-report-sample.pdf" target="_blank" rel="noopener noreferrer" class="doc-link">サンプル報告書PDFを開く（ダミーデータ版） ↗</a>
+              <a href="assets/docs/reflection-report-sample.pdf" target="_blank" rel="noopener noreferrer"
+                class="doc-link">サンプル報告書PDFを開く（ダミーデータ版） ↗</a>
             </p>
           </div>
 
@@ -551,17 +588,20 @@
         </div>
 
         <div class="s12-gallery">
-          <button type="button" class="zoomable a4-shot" data-src="assets/images/report-p1.webp" data-caption="反省フォーム報告書サンプル（1ページ目・表紙）">
+          <button type="button" class="zoomable a4-shot" data-src="assets/images/report-p1.webp"
+            data-caption="反省フォーム報告書サンプル（1ページ目・表紙）">
             <img src="assets/images/report-p1.webp" alt="反省フォーム報告書 1ページ目" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
 
-          <button type="button" class="zoomable a4-shot" data-src="assets/images/report-p2.webp" data-caption="反省フォーム報告書サンプル（2ページ目・定量集計グラフ）">
+          <button type="button" class="zoomable a4-shot" data-src="assets/images/report-p2.webp"
+            data-caption="反省フォーム報告書サンプル（2ページ目・定量集計グラフ）">
             <img src="assets/images/report-p2.webp" alt="反省フォーム報告書 2ページ目" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
 
-          <button type="button" class="zoomable a4-shot" data-src="assets/images/report-p3.webp" data-caption="反省フォーム報告書サンプル（3ページ目・自由記述整理）">
+          <button type="button" class="zoomable a4-shot" data-src="assets/images/report-p3.webp"
+            data-caption="反省フォーム報告書サンプル（3ページ目・自由記述整理）">
             <img src="assets/images/report-p3.webp" alt="反省フォーム報告書 3ページ目" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
@@ -576,46 +616,53 @@
 
         <div class="s13-collage">
           <!-- 1: Green vortex bottom-left -->
-          <button type="button" class="zoomable s13-bubble s13-b-green" data-src="assets/images/vfx-3-green-vortex.webp" data-caption="VFX 01：Green Vortex Ribbon">
+          <button type="button" class="zoomable s13-bubble s13-b-green" data-src="assets/images/vfx-3-green-vortex.webp"
+            data-caption="VFX 01：Green Vortex Ribbon">
             <img src="assets/images/vfx-3-green-vortex.webp" alt="緑色の渦巻きリボンエフェクト" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
           <img src="assets/images/ring-19.webp" alt="" class="ring-overlay s13-r-green" aria-hidden="true">
 
           <!-- 2: Fire mid-left -->
-          <button type="button" class="zoomable s13-bubble s13-b-fire" data-src="assets/images/vfx-2-fire-magic.webp" data-caption="VFX 02：Fire &amp; Arcane Magic Effect">
+          <button type="button" class="zoomable s13-bubble s13-b-fire" data-src="assets/images/vfx-2-fire-magic.webp"
+            data-caption="VFX 02：Fire &amp; Arcane Magic Effect">
             <img src="assets/images/vfx-s13-fire.webp" alt="炎と魔法陣エフェクト" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
           <img src="assets/images/ring-37.webp" alt="" class="ring-overlay s13-r-fire" aria-hidden="true">
 
           <!-- 3: Cyber lines bottom-center -->
-          <button type="button" class="zoomable s13-bubble s13-b-cyber" data-src="assets/images/vfx-7-cyber-lines.webp" data-caption="VFX 03：Cyber Circuit Trails">
+          <button type="button" class="zoomable s13-bubble s13-b-cyber" data-src="assets/images/vfx-7-cyber-lines.webp"
+            data-caption="VFX 03：Cyber Circuit Trails">
             <img src="assets/images/vfx-7-cyber-lines.webp" alt="サイバーラインエフェクト" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
           <img src="assets/images/ring-17.webp" alt="" class="ring-overlay s13-r-cyber" aria-hidden="true">
 
           <!-- 4: Blue aura top-center -->
-          <button type="button" class="zoomable s13-bubble s13-b-aura" data-src="assets/images/vfx-4-blue-aura.webp" data-caption="VFX 04：Blue Spatial Aura">
+          <button type="button" class="zoomable s13-bubble s13-b-aura" data-src="assets/images/vfx-4-blue-aura.webp"
+            data-caption="VFX 04：Blue Spatial Aura">
             <img src="assets/images/vfx-4-blue-aura.webp" alt="青い空間オーラエフェクト" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
 
           <!-- 5: Blue sphere top-right -->
-          <button type="button" class="zoomable s13-bubble s13-b-sphere" data-src="assets/images/vfx-1-blue-sphere.webp" data-caption="VFX 05：Blue Energy Sphere &amp; Particle Burst">
+          <button type="button" class="zoomable s13-bubble s13-b-sphere" data-src="assets/images/vfx-1-blue-sphere.webp"
+            data-caption="VFX 05：Blue Energy Sphere &amp; Particle Burst">
             <img src="assets/images/vfx-s13-sphere.webp" alt="青いエネルギースフィアエフェクト" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
 
           <!-- 6: Luminous grass center-right -->
-          <button type="button" class="zoomable s13-bubble s13-b-grass" data-src="assets/images/vfx-5-grass-light.webp" data-caption="VFX 06：Luminous Grass &amp; Wind Particles">
+          <button type="button" class="zoomable s13-bubble s13-b-grass" data-src="assets/images/vfx-5-grass-light.webp"
+            data-caption="VFX 06：Luminous Grass &amp; Wind Particles">
             <img src="assets/images/vfx-5-grass-light.webp" alt="草と光のパーティクルエフェクト" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
 
           <!-- 7: Multicolor cubes bottom-right -->
-          <button type="button" class="zoomable s13-bubble s13-b-cubes" data-src="assets/images/vfx-6-cube-particles.webp" data-caption="VFX 07：Multicolor Cubic Swarm">
+          <button type="button" class="zoomable s13-bubble s13-b-cubes"
+            data-src="assets/images/vfx-6-cube-particles.webp" data-caption="VFX 07：Multicolor Cubic Swarm">
             <img src="assets/images/vfx-6-cube-particles.webp" alt="カラフルなキューブパーティクルエフェクト" loading="lazy">
             <span class="zoom-badge">拡大</span>
           </button>
@@ -635,7 +682,8 @@
           <div class="outline-box s14-box">
             <p class="s14-box-title">① 「来場者数カウント自動化」サンプル映像</p>
             <p>
-              <a href="https://drive.google.com/file/d/1fvFxKvdmcNxlDytyOTTFe9WixachoOoF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="doc-link break-url">
+              <a href="https://drive.google.com/file/d/1fvFxKvdmcNxlDytyOTTFe9WixachoOoF/view?usp=sharing"
+                target="_blank" rel="noopener noreferrer" class="doc-link break-url">
                 https://drive.google.com/file/d/1fvFxKvdmcNxlDytyOTTFe9WixachoOoF/view?usp=sharing
               </a>
             </p>
@@ -645,26 +693,31 @@
           <div class="outline-box s14-box">
             <p class="s14-box-title">②「Phyzmo」のストアページ</p>
             <p>
-              <a href="https://apps.apple.com/jp/app/phyzmo/id6753889245" target="_blank" rel="noopener noreferrer" class="doc-link">App Store</a>
+              <a href="https://apps.apple.com/jp/app/phyzmo/id6753889245" target="_blank" rel="noopener noreferrer"
+                class="doc-link">App Store</a>
               /
-              <a href="https://play.google.com/store/apps/details?id=com.rikoten.physicssimulation" target="_blank" rel="noopener noreferrer" class="doc-link">Google Play</a>
+              <a href="https://play.google.com/store/apps/details?id=com.rikoten.physicssimulation" target="_blank"
+                rel="noopener noreferrer" class="doc-link">Google Play</a>
             </p>
           </div>
 
           <div class="outline-box s14-box">
             <p class="s14-box-title">③「第73回理工展」開催内容（公式Webサイト）</p>
             <p>
-              <a href="https://www.rikoten.com/" target="_blank" rel="noopener noreferrer" class="doc-link">https://www.rikoten.com/</a>
+              <a href="https://www.rikoten.com/" target="_blank" rel="noopener noreferrer"
+                class="doc-link">https://www.rikoten.com/</a>
             </p>
           </div>
 
           <div class="outline-box s14-box">
             <p class="s14-box-title">④ GitHub・サンプル報告書PDF（Web版追加資料）</p>
             <p>
-              GitHub：<a href="https://github.com/Aoi0215" target="_blank" rel="noopener noreferrer" class="doc-link">https://github.com/Aoi0215</a>
+              GitHub：<a href="https://github.com/Aoi0215" target="_blank" rel="noopener noreferrer"
+                class="doc-link">https://github.com/Aoi0215</a>
             </p>
             <p>
-              報告書PDF：<a href="assets/docs/reflection-report-sample.pdf" target="_blank" rel="noopener noreferrer" class="doc-link">反省フォーム報告書 サンプル（ダミーデータ版） ↗</a>
+              報告書PDF：<a href="assets/docs/reflection-report-sample.pdf" target="_blank" rel="noopener noreferrer"
+                class="doc-link">反省フォーム報告書 サンプル（ダミーデータ版） ↗</a>
             </p>
           </div>
         </div>
@@ -676,7 +729,8 @@
               このポートフォリオを通して、私のスキルや制作物にご興味を<br class="pc-br">
               持っていただけましたら幸いです。
             </p>
-            <p class="s14-mail">Mail：<a href="mailto:aoisuzuki0215@gmail.com" class="doc-link">aoisuzuki0215@gmail.com</a></p>
+            <p class="s14-mail">Mail：<a href="mailto:aoisuzuki0215@gmail.com"
+                class="doc-link">aoisuzuki0215@gmail.com</a></p>
           </div>
         </div>
       </div>
@@ -705,4 +759,5 @@
 
   <script src="js/main.js"></script>
 </body>
+
 </html>
