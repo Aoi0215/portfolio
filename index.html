@@ -77,13 +77,32 @@
 
   <main>
     <!-- Slide 2: 差し込み画像 -->
-    <section id="cover" class="slide slide-01" aria-label="表紙">
+    <section id="cover" class="slide slide-01" aria-label="差し込み画像">
       <div class="slide-stage stage-01">
-        <div class="cover-quad" aria-hidden="true">
-          <img src="assets/images/cover-tl.webp" alt="" class="quad-img quad-tl">
-          <img src="assets/images/cover-tr.webp" alt="" class="quad-img quad-tr">
-          <img src="assets/images/cover-bl.webp" alt="" class="quad-img quad-bl">
-          <img src="assets/images/cover-br.webp" alt="" class="quad-img quad-br">
+        <div class="cover-quad">
+          <button type="button" class="zoomable" data-src="assets/images/cover-tl.webp"
+            data-caption="明治門でのカウント映像（一般来場者とスタッフの識別）">
+            <img src="assets/images/cover-tl.webp" alt="明治門でのカウント映像" class="quad-img quad-tl">
+            <span class="zoom-badge">拡大</span>
+          </button>
+
+          <button type="button" class="zoomable" data-src="assets/images/cover-tr.webp"
+            data-caption="Phyzmo：ブロック操作 物理演算">
+            <img src="assets/images/cover-tr.webp" alt="Phyzmo：ブロック操作 物理演算" class="quad-img quad-tr">
+            <span class="zoom-badge">拡大</span>
+          </button>
+
+          <button type="button" class="zoomable" data-src="assets/images/cover-bl.webp"
+            data-caption="第73回理工展 公式ガイドマップ（外面）">
+            <img src="assets/images/cover-bl.webp" alt="公式ガイドマップ（外面）" class="quad-img quad-bl">
+            <span class="zoom-badge">拡大</span>
+          </button>
+
+          <button type="button" class="zoomable" data-src="assets/images/cover-br.webp"
+            data-caption="VFX 05：Blue Energy Sphere &amp; Particle Burst">
+            <img src="assets/images/cover-br.webp" alt="VFX 05" class="quad-img quad-br">
+            <span class="zoom-badge">拡大</span>
+          </button>
         </div>
 
         <!--
@@ -166,10 +185,10 @@
             <div class="meta-block">
               <p><span class="u-label">プロジェクト概要</span>：</p>
               <ul class="dot-list">
-                <li>・AIの物体検出技術「YOLO」と、高精度な追跡技術「ByteTrack」を組み合わせ、 Pythonでリアルタイム人数カウンターを実装。</li>
+                <li>・AIの物体検出技術<strong>「YOLO」</strong>と、高精度な追跡技術<strong>「ByteTrack」</strong>を組み合わせ、 Pythonでリアルタイム人数カウンターを実装。</li>
                 <li>・カメラ（スマホ）で取得した画像データを、WiFi経由でデスクトップPCに送信し一括処理。</li>
                 <li>・<a href="https://www.rikoten.com/" target="_blank" rel="noopener noreferrer"
-                    class="doc-link">第73回理工展</a>（2026年11月7日/8日）で、手動カウントと並行して実運用。</li>
+                    class="doc-link">第73回理工展</a>（2026年11月7日/8日）で、手動カウントと並行して<strong>実運用</strong>。</li>
               </ul>
             </div>
 
@@ -195,7 +214,7 @@
 
               <p class="u-subhead">アプリ不要の無線配信と省電力最適化</p>
               <p class="challenge-p">
-                ブラウザのみで配信できる設計にしたため、借用スマホの環境を汚さず導入可能。画質・通信量の最適化により、<strong>モバイルバッテリーでの約10時間稼働</strong>を達成。
+                <strong>ブラウザのみ</strong>で配信できる設計にしたため、借用スマホの環境を汚さず導入可能。画質・通信量の最適化により、<strong>モバイルバッテリーでの約10時間稼働</strong>を達成。
               </p>
 
               <p class="u-subhead">色判定によるスタッフの自動除外</p>
@@ -221,13 +240,13 @@
                 <span class="u-strong">順調な運用時でも手動と約5%の差</span>が生じたため、サンプル映像から原因を検討しました。
               </p>
 
-              <p class="challenge-group-title">小規模なズレ（誤差約1～3%）：</p>
+              <p class="challenge-group-title"><strong>小規模なズレ（誤差約1～3%）</strong>：</p>
               <ul class="dot-list compact">
                 <li>・スタッフ除外ロジックの一般来場者（黄・暖色系の服）への誤適用</li>
                 <li>・手動計測の揺らぎ</li>
               </ul>
 
-              <p class="challenge-group-title">大規模なズレ（誤差約10%～）：</p>
+              <p class="challenge-group-title"><strong>大規模なズレ（誤差約10%～）</strong>：</p>
               <ul class="dot-list compact">
                 <li>・Wi-Fi切断による一時的なブラックアウト</li>
                 <li>・来場者の脇道通行によるライン未通過</li>
@@ -276,12 +295,26 @@
 
           <div class="s06-right">
             <div class="s06-video-card">
-              <video controls playsinline preload="metadata" poster="assets/images/counter-video-poster.webp">
-                <source src="assets/video/counter-demo.mp4" type="video/mp4">
-                お使いのブラウザは動画再生に対応していません。<a
-                  href="https://drive.google.com/file/d/1fvFxKvdmcNxlDytyOTTFe9WixachoOoF/view?usp=sharing"
-                  target="_blank" rel="noopener noreferrer">Googleドライブから視聴する</a>
-              </video>
+              <div class="custom-video-player" data-video-player>
+                <video id="counter-demo-video" playsinline preload="metadata"
+                  poster="assets/images/counter-video-poster.webp">
+                  <source src="assets/video/counter-demo.mp4" type="video/mp4">
+                  お使いのブラウザは動画再生に対応していません。<a
+                    href="https://drive.google.com/file/d/1fvFxKvdmcNxlDytyOTTFe9WixachoOoF/view?usp=sharing"
+                    target="_blank" rel="noopener noreferrer">Googleドライブから視聴する</a>
+                </video>
+                <div class="video-controls">
+                  <button type="button" class="vc-btn vc-play" aria-label="再生" data-vc-play>&#9654;</button>
+                  <span class="vc-time" data-vc-time>0:00 / 1:00</span>
+                  <input type="range" class="vc-seek" min="0" max="100" step="0.1" value="0" aria-label="再生位置"
+                    data-vc-seek>
+                  <button type="button" class="vc-btn vc-expand zoomable" data-type="video"
+                    data-src="assets/video/counter-demo.mp4" data-video-target="counter-demo-video"
+                    data-caption="来場者数カウント自動化 デモ映像" aria-label="拡大して再生" title="拡大して再生">
+                    &#x2922; 拡大
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -358,10 +391,10 @@
             <div class="meta-block">
               <p><span class="u-label">担当範囲</span>：</p>
               <ul class="dot-list compact">
-                <li>・プロダクトマネージャー</li>
-                <li>・アイデア出し（共同）</li>
-                <li>・UI設計</li>
-                <li>・App Store / Google Play リリース作業（共同）</li>
+                <li><strong>・プロダクトマネージャー</strong></li>
+                <li><strong>・アイデア出し（共同）</strong></li>
+                <li><strong>・UI設計</strong></li>
+                <li><strong>・App Store / Google Play リリース作業（共同）</strong></li>
               </ul>
             </div>
 
@@ -390,7 +423,8 @@
             <span class="zoom-badge">拡大</span>
           </button>
 
-          <img src="assets/images/ring-22.webp" alt="" class="ring-overlay s08-ring22" aria-hidden="true">
+          <img src="assets/images/ring-22-small.webp" alt="" class="ring-overlay s08-ring22 s08-r2" aria-hidden="true">
+          <img src="assets/images/ring-22-large.webp" alt="" class="ring-overlay s08-ring22 s08-r1" aria-hidden="true">
 
           <button type="button" class="zoomable phone-frame s08-phone" data-src="assets/images/phyzmo-3.webp"
             data-caption="Phyzmo：ゲーム画面と半透明UI">
@@ -417,12 +451,12 @@
 
               <p class="u-subhead">半透明UIによる広い視野の確保</p>
               <p class="challenge-p">
-                『ポケモンSV』のUI設計を参考に、操作パネルの背景を半透明化。盤面を遮らずに操作できるため、ステージ全体を見渡しながらブロック配置を考えられるようにしました。
+                <strong>『ポケモンSV』</strong>のUI設計を参考に、<strong>操作パネルの背景を半透明化</strong>。盤面を遮らずに操作できるため、ステージ全体を見渡しながらブロック配置を考えられるようにしました。
               </p>
 
               <p class="u-subhead">状態がひと目でわかる実行時アニメーション</p>
               <p class="challenge-p">
-                物理シミュレーションの実行中はUIにアニメーションを追加。現在「配置中」なのか「実行中」なのかが、視覚的に直感でわかるよう工夫しています。
+                物理シミュレーションの実行中は<strong>UIにアニメーションを追加</strong>。現在「配置中」なのか「実行中」なのかが、視覚的に直感でわかるよう工夫しています。
               </p>
             </div>
 
@@ -506,8 +540,8 @@
             <div class="meta-block">
               <p><span class="u-label">取り組み内容</span>：<br>通常業務に加え、</p>
               <ul class="dot-list">
-                <li>・<strong>データ分析に基づく</strong>来場者体験の改善を提案・推進。<br>三つ折り「公式ガイドマップ」を新規企画・共同制作。</li>
-                <li>・サークル内反省会を改善。<strong>膨大な量のフォーム回答</strong>を自動集計し、報告書にまとめるスクリプトを作成。</li>
+                <li>・<strong>データ分析に基づく</strong>来場者体験の改善を提案・推進。<br>三つ折り「<strong>公式ガイドマップ</strong>」を新規企画・共同制作。</li>
+                <li>・サークル内反省会を改善。<strong>膨大な量のフォーム回答</strong>を自動集計し、<strong>報告書</strong>にまとめるスクリプトを作成。</li>
               </ul>
             </div>
 
@@ -526,8 +560,8 @@
           <div class="text-col">
             <p><span class="u-label">プロジェクト概要</span>：</p>
             <p>
-              来場者アンケートの「場所が分かりづらい」という課題から、遊園地風の立体キャンパスマップ配布を企画。<br>
-              立案と文章作成を担当（デザインは別のメンバーが担当）。
+              来場者アンケートの「<strong>場所が分かりづらい</strong>」という課題から、<strong>遊園地風の立体キャンパスマップ配布</strong>を企画。<br>
+              立案と文章作成を担当（<strong>デザインは別のメンバーが担当</strong>）。
             </p>
           </div>
 
@@ -535,7 +569,7 @@
             <p><span class="u-label">学んだこと</span>：</p>
             <p>
               根回しなどせず、急にアイデアを言い出してしまい、メンバーを困らせてしまったことが大きな反省点。<br>
-              頻繁に報連相することの重要性をあたらめて学びました。
+              頻繁に<strong>報連相すること</strong>の重要性をあたらめて学びました。
             </p>
           </div>
         </div>
@@ -571,7 +605,7 @@
           <div class="text-col">
             <p><span class="u-label">プロジェクト概要</span>：</p>
             <p>
-              例年内部反省フォームの回答がうまく活用されていないという課題から、Pythonを用いて報告書の自動作成スクリプトを作成。情報を活用しやすい形に整理したうえでサークル全体に公開しました。
+              例年<strong>内部反省フォームの回答がうまく活用されていない</strong>という課題から、Pythonを用いて<strong>報告書の自動作成スクリプト</strong>を作成。情報を活用しやすい形に整理したうえでサークル全体に公開しました。
             </p>
             <p class="s12-pdf-row">
               <a href="assets/docs/reflection-report-sample.pdf" target="_blank" rel="noopener noreferrer"
@@ -582,7 +616,7 @@
           <div class="text-col">
             <p><span class="u-label">学んだこと</span>：</p>
             <p>
-              高度な技術だけでなく、身近な非IT業務の仕組み化でも組織の振り返りの質を高めるなどの効果が得られると学び、大きなやりがいを感じました。
+              高度な技術だけでなく、<strong>身近な非IT業務の仕組み化</strong>でも組織の<strong>振り返りの質を高める</strong>などの効果が得られると学び、大きなやりがいを感じました。
             </p>
           </div>
         </div>
@@ -725,7 +759,7 @@
         <div class="s14-closing-row">
           <div class="s14-closing">
             <p>
-              最後までご覧いただき、誠にありがとうございました。<br>
+              <strong>最後までご覧いただき、誠にありがとうございました。</strong><br>
               このポートフォリオを通して、私のスキルや制作物にご興味を<br class="pc-br">
               持っていただけましたら幸いです。
             </p>
@@ -751,6 +785,14 @@
       <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="前の画像">&#10094;</button>
       <figure class="lightbox-figure">
         <img src="" alt="" id="lightbox-img">
+        <div class="custom-video-player is-lightbox" id="lightbox-video-wrap" data-video-player hidden>
+          <video id="lightbox-video" playsinline></video>
+          <div class="video-controls">
+            <button type="button" class="vc-btn vc-play" aria-label="再生" data-vc-play>&#9654;</button>
+            <span class="vc-time" data-vc-time>0:00 / 0:00</span>
+            <input type="range" class="vc-seek" min="0" max="100" step="0.1" value="0" aria-label="再生位置" data-vc-seek>
+          </div>
+        </div>
         <figcaption id="lightbox-caption"></figcaption>
       </figure>
       <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="次の画像">&#10095;</button>

@@ -403,7 +403,7 @@ body {
 }
 
 /* =========================================================
-   Slide 1: 表紙
+   Slide 2: 差し込み画像
    ========================================================= */
 .cover-quad {
   display: grid;
@@ -411,6 +411,16 @@ body {
   grid-template-rows: 1fr 1fr;
   width: 100%;
   height: 100%;
+}
+
+.cover-quad .zoomable {
+  height: 100%;
+  overflow: hidden;
+}
+
+.cover-quad .zoomable img {
+  height: 100%;
+  object-fit: cover;
 }
 
 .quad-img {
@@ -598,10 +608,78 @@ body {
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
 }
 
-.s06-video-card video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
+.custom-video-player {
   background: #0d131a;
+  overflow: hidden;
+}
+
+.custom-video-player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0d131a;
+  cursor: pointer;
+}
+
+.video-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #14191f;
+  color: #ffffff;
+  font-size: 12.5px;
+}
+
+.vc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: transparent;
+  color: #ffffff;
+  border: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.vc-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.vc-play {
+  min-width: 30px;
+  font-size: 14px;
+}
+
+.vc-time {
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+}
+
+.vc-seek {
+  flex: 1;
+  min-width: 60px;
+  accent-color: var(--accent-sky);
+  cursor: pointer;
+}
+
+.vc-expand.zoomable {
+  width: auto;
+  display: inline-flex;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.14);
+  cursor: zoom-in;
+}
+
+.vc-expand.zoomable:hover {
+  background: rgba(255, 255, 255, 0.24);
 }
 
 /* =========================================================
@@ -879,7 +957,7 @@ body {
     left: 5%;
     top: 11%;
     width: 47%;
-    z-index: 5;
+    z-index: 10;
   }
 
   .stage-07 .s07-title {
@@ -918,6 +996,7 @@ body {
     top: -12.2%;
     width: 61.3%;
     height: 94.8%;
+    z-index: 1;
   }
 
   .stage-07 .s07-r1 {
@@ -926,7 +1005,7 @@ body {
     top: 0%;
     width: 56.0%;
     height: 87.6%;
-    z-index: 3;
+    z-index: 2;
   }
 
   .stage-07 .s07-b2 {
@@ -934,6 +1013,7 @@ body {
     top: 50.6%;
     width: 35.3%;
     height: 62.7%;
+    z-index: 3;
   }
 
   .stage-07 .s07-r2 {
@@ -943,7 +1023,7 @@ body {
     width: 35.9%;
     height: 49.9%;
     transform: rotate(180deg);
-    z-index: 3;
+    z-index: 4;
   }
 
   .stage-07 .s07-b3 {
@@ -951,6 +1031,7 @@ body {
     top: 48.6%;
     width: 39.5%;
     height: 60.3%;
+    z-index: 5;
   }
 
   .stage-07 .s07-r3 {
@@ -959,13 +1040,13 @@ body {
     top: 48.4%;
     width: 31.9%;
     height: 51.6%;
-    z-index: 3;
+    z-index: 6;
   }
 
   .stage-07 .s07-cap {
     position: absolute;
     font-size: clamp(11.5px, 1.08cqw, 15px);
-    z-index: 5;
+    z-index: 10;
   }
 
   .stage-07 .s07-cap-1 {
@@ -987,9 +1068,9 @@ body {
   .stage-08 .s08-left {
     position: absolute;
     left: 4.4%;
-    top: 9.5%;
+    top: 10.5%;
     width: 43%;
-    z-index: 5;
+    z-index: 6;
   }
 
   .stage-08 .s08-title {
@@ -1026,34 +1107,45 @@ body {
   }
 
   .stage-08 .s08-b1 {
-    left: 62.5%;
-    top: -15.3%;
-    width: 43.0%;
-    height: 72.2%;
+    left: 62.49%;
+    top: -15.26%;
+    width: 43.03%;
+    height: 72.22%;
+    z-index: 1;
   }
 
   .stage-08 .s08-b2 {
-    left: 41.2%;
-    top: 5.4%;
-    width: 19.4%;
-    height: 33.1%;
+    left: 42.47%;
+    top: 16.90%;
+    width: 19.41%;
+    height: 33.10%;
+    z-index: 2;
   }
 
-  .stage-08 .s08-ring22 {
+  .stage-08 .s08-r2 {
     position: absolute;
-    left: 40.6%;
-    top: 0%;
-    width: 59.4%;
-    height: 100%;
+    left: 41.84%;
+    top: 11.94%;
+    width: 21.28%;
+    height: 42.50%;
     z-index: 3;
+  }
+
+  .stage-08 .s08-r1 {
+    position: absolute;
+    left: 61.88%;
+    top: 0%;
+    width: 38.16%;
+    height: 56.96%;
+    z-index: 5;
   }
 
   .stage-08 .s08-phone {
     position: absolute;
-    left: 48.5%;
-    top: 57.0%;
-    width: 45.8%;
-    height: 37.6%;
+    left: 46.88%;
+    top: 56.96%;
+    width: 45.85%;
+    height: 37.64%;
     z-index: 4;
   }
 
@@ -1714,12 +1806,29 @@ body {
 }
 
 .lightbox-figure img {
-  max-width: min(960px, 84vw);
+  max-width: min(1040px, 86vw);
   max-height: 78vh;
   width: auto;
   height: auto;
   border-radius: 8px;
   background: #111;
+}
+
+.custom-video-player.is-lightbox {
+  max-width: min(1040px, 86vw);
+  border-radius: 8px;
+}
+
+.custom-video-player.is-lightbox video {
+  max-width: min(1040px, 86vw);
+  max-height: 72vh;
+  width: auto;
+  height: auto;
+}
+
+.lightbox-figure img[hidden],
+.custom-video-player[hidden] {
+  display: none;
 }
 
 .lightbox-figure figcaption {
