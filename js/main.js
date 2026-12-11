@@ -254,4 +254,330 @@
     if (e.key === 'ArrowLeft') showSlide(currentIndex - 1);
     if (e.key === 'ArrowRight') showSlide(currentIndex + 1);
   });
+
+  // 5. macOS Preview-style Thumbnail Sidebar
+  const sidebarToggle = document.getElementById('sidebar-toggle');
+  const previewSidebar = document.getElementById('preview-sidebar');
+  const previewSidebarList = document.getElementById('preview-sidebar-list');
+  const previewSidebarBackdrop = document.getElementById('preview-sidebar-backdrop');
+  const pageIndicatorText = document.getElementById('page-indicator-text');
+  const slideSections = Array.from(document.querySelectorAll('section.slide'));
+
+  if (pageIndicatorText && slideSections.length > 0) {
+    pageIndicatorText.textContent = `1 / ${slideSections.length} ページ`;
+  }
+
+  if (sidebarToggle && previewSidebar && previewSidebarList && slideSections.length > 0) {
+    let thumbsBuilt = false;
+    let thumbButtons = [];
+    let activeSlideIndex = 0;
+
+    function createThumbnailClone(slideEl) {
+      const stage = slideEl.querySelector('.slide-stage') || slideEl;
+      const clone = stage.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.setAttribute('aria-hidden', 'true');
+
+      clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      clone.querySelectorAll('a, button, input, select, textarea').forEach((el) => {
+        el.setAttribute('tabindex', '-1');
+      });
+      clone.querySelectorAll('video').forEach((video) => {
+        const poster = video.getAttribute('poster');
+        if (poster) {
+          const img = document.createElement('img');
+          img.src = poster;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.style.width = '100%';
+          img.style.height = '100%';
+          img.style.objectFit = 'cover';
+          video.replaceWith(img);
+        } else {
+          video.remove();
+        }
+      });
+
+      return clone;
+    }
+
+    function setActiveThumb(index) {
+      activeSlideIndex = index;
+      if (pageIndicatorText) {
+        pageIndicatorText.textContent = `${index + 1} / ${slideSections.length} ページ`;
+      }
+      thumbButtons.forEach((btn, i) => {
+        const isActive = i === index;
+        btn.classList.toggle('is-active', isActive);
+        if (isActive) {
+          btn.setAttribute('aria-current', 'true');
+        } else {
+          btn.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function buildThumbnails() {
+      if (thumbsBuilt) return;
+      thumbsBuilt = true;
+      const frag = document.createDocumentFragment();
+
+      thumbButtons = slideSections.map((slideEl, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'preview-thumb-btn';
+        const label =
+          slideEl.querySelector('h1, h2, h3')?.textContent?.trim() ||
+          slideEl.getAttribute('aria-label') ||
+          `スライド ${idx + 1}`;
+        btn.setAttribute('aria-label', `${idx + 1}: ${label}`);
+        btn.title = `${idx + 1}. ${label}`;
+
+        const frame = document.createElement('div');
+        frame.className = 'preview-thumb-frame';
+
+        const canvas = document.createElement('div');
+        canvas.className = 'preview-thumb-canvas';
+        canvas.setAttribute('aria-hidden', 'true');
+        canvas.appendChild(createThumbnailClone(slideEl));
+
+        const num = document.createElement('span');
+        num.className = 'preview-thumb-num';
+        num.textContent = String(idx + 1);
+
+        frame.appendChild(canvas);
+        btn.appendChild(frame);
+        btn.appendChild(num);
+
+        btn.addEventListener('click', () => {
+          setActiveThumb(idx);
+          slideEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.innerWidth < 960) {
+            setSidebarOpen(false);
+          }
+        });
+
+        frag.appendChild(btn);
+        return btn;
+      });
+
+      previewSidebarList.appendChild(frag);
+      setActiveThumb(activeSlideIndex);
+    }
+
+    function setSidebarOpen(open) {
+      if (open) {
+        buildThumbnails();
+      }
+      document.body.classList.toggle('sidebar-open', open);
+      sidebarToggle.setAttribute('aria-expanded', String(open));
+      sidebarToggle.setAttribute(
+        'aria-label',
+        open ? 'サムネイルサイドバーを閉じる' : 'サムネイルサイドバーを表示'
+      );
+      previewSidebar.setAttribute('aria-hidden', String(!open));
+      if (previewSidebarBackdrop) {
+        previewSidebarBackdrop.hidden = !open;
+      }
+      if (open && thumbButtons[activeSlideIndex]) {
+        requestAnimationFrame(() => {
+          thumbButtons[activeSlideIndex].scrollIntoView({ block: 'nearest' });
+        });
+      }
+    }
+
+    sidebarToggle.addEventListener('click', () => {
+      const isOpen = document.body.classList.contains('sidebar-open');
+      setSidebarOpen(!isOpen);
+    });
+
+    previewSidebarBackdrop?.addEventListener('click', () => {
+      setSidebarOpen(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('sidebar-open') && (!lightbox || lightbox.hidden)) {
+        if (window.innerWidth < 960 || previewSidebar.contains(document.activeElement)) {
+          setSidebarOpen(false);
+          sidebarToggle.focus();
+        }
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      const slideObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const idx = slideSections.indexOf(entry.target);
+              if (idx !== -1) {
+                setActiveThumb(idx);
+                if (document.body.classList.contains('sidebar-open') && thumbButtons[idx]) {
+                  thumbButtons[idx].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                }
+              }
+            }
+          });
+        },
+        { rootMargin: '-25% 0px -55% 0px' }
+      );
+      slideSections.forEach((sec) => slideObserver.observe(sec));
+    }
+  }
+
+  // 6. Slide-Only Zoom (Buttons + Mobile Pinch + Trackpad Pinch)
+  const zoomViewport = document.getElementById('slides-zoom-viewport');
+  const zoomSizer = document.getElementById('slides-zoom-sizer');
+  const zoomInner = document.getElementById('slides-zoom-inner');
+  const zoomInBtn = document.getElementById('zoom-in-btn');
+  const zoomOutBtn = document.getElementById('zoom-out-btn');
+  const zoomResetBtn = document.getElementById('zoom-reset-btn');
+
+  if (zoomViewport && zoomSizer && zoomInner && zoomInBtn && zoomOutBtn && zoomResetBtn) {
+    const MIN_ZOOM = 0.5;
+    const MAX_ZOOM = 2.5;
+    const ZOOM_STEP = 0.25;
+    let currentZoom = 1;
+
+    function clampZoom(val) {
+      return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(val * 100) / 100));
+    }
+
+    function updateZoomControls() {
+      zoomResetBtn.textContent = `${Math.round(currentZoom * 100)}%`;
+      zoomOutBtn.disabled = currentZoom <= MIN_ZOOM + 0.001;
+      zoomInBtn.disabled = currentZoom >= MAX_ZOOM - 0.001;
+    }
+
+    function applyZoomLayout() {
+      if (Math.abs(currentZoom - 1) < 0.001) {
+        currentZoom = 1;
+        zoomInner.classList.remove('is-zoomed');
+        zoomInner.style.width = '';
+        zoomInner.style.transform = '';
+        zoomSizer.style.width = '';
+        zoomSizer.style.height = '';
+        updateZoomControls();
+        return;
+      }
+
+      const availableW = zoomViewport.clientWidth || window.innerWidth;
+      const baseWidth = Math.min(1280, availableW);
+      zoomInner.classList.add('is-zoomed');
+      zoomInner.style.width = `${baseWidth}px`;
+      zoomInner.style.transform = `scale(${currentZoom})`;
+
+      const baseHeight = zoomInner.scrollHeight;
+      zoomSizer.style.width = `${baseWidth * currentZoom}px`;
+      zoomSizer.style.height = `${baseHeight * currentZoom}px`;
+      updateZoomControls();
+    }
+
+    function setZoom(nextZoom, anchorX, anchorY) {
+      const clamped = clampZoom(nextZoom);
+      if (Math.abs(clamped - currentZoom) < 0.001) return;
+
+      const sizerRectBefore = zoomSizer.getBoundingClientRect();
+      const vpRect = zoomViewport.getBoundingClientRect();
+      const focusX = anchorX ?? vpRect.left + vpRect.width / 2;
+      const focusY = anchorY ?? window.innerHeight / 2;
+
+      const relX = (focusX - sizerRectBefore.left) / currentZoom;
+      const relY = (focusY - sizerRectBefore.top) / currentZoom;
+
+      currentZoom = clamped;
+      applyZoomLayout();
+
+      const sizerRectAfter = zoomSizer.getBoundingClientRect();
+      const targetClientX = sizerRectAfter.left + relX * currentZoom;
+      const targetClientY = sizerRectAfter.top + relY * currentZoom;
+
+      zoomViewport.scrollLeft += targetClientX - focusX;
+      window.scrollBy({ top: targetClientY - focusY, left: 0, behavior: 'instant' });
+    }
+
+    zoomInBtn.addEventListener('click', () => {
+      const next = Math.floor((currentZoom + ZOOM_STEP + 0.001) / ZOOM_STEP) * ZOOM_STEP;
+      setZoom(next);
+    });
+
+    zoomOutBtn.addEventListener('click', () => {
+      const next = Math.ceil((currentZoom - ZOOM_STEP - 0.001) / ZOOM_STEP) * ZOOM_STEP;
+      setZoom(next);
+    });
+
+    zoomResetBtn.addEventListener('click', () => {
+      setZoom(1);
+    });
+
+    // Trackpad pinch (wheel + ctrlKey) inside slide area only
+    zoomViewport.addEventListener(
+      'wheel',
+      (e) => {
+        if (!e.ctrlKey) return;
+        e.preventDefault();
+        const factor = Math.exp(-e.deltaY * 0.008);
+        setZoom(currentZoom * factor, e.clientX, e.clientY);
+      },
+      { passive: false }
+    );
+
+    // Touch 2-finger pinch inside slide area only
+    let pinchStartDist = 0;
+    let pinchStartZoom = 1;
+    let isPinching = false;
+
+    function getTouchDist(t1, t2) {
+      return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+    }
+
+    zoomViewport.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length === 2) {
+          isPinching = true;
+          pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
+          pinchStartZoom = currentZoom;
+        }
+      },
+      { passive: true }
+    );
+
+    zoomViewport.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!isPinching || e.touches.length !== 2 || pinchStartDist <= 0) return;
+        e.preventDefault();
+        const dist = getTouchDist(e.touches[0], e.touches[1]);
+        const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        setZoom(pinchStartZoom * (dist / pinchStartDist), midX, midY);
+      },
+      { passive: false }
+    );
+
+    const endPinch = (e) => {
+      if (e.touches.length < 2) {
+        isPinching = false;
+        pinchStartDist = 0;
+      }
+    };
+    zoomViewport.addEventListener('touchend', endPinch, { passive: true });
+    zoomViewport.addEventListener('touchcancel', endPinch, { passive: true });
+
+    if ('ResizeObserver' in window) {
+      const zoomResizeObserver = new ResizeObserver(() => {
+        if (currentZoom !== 1) {
+          applyZoomLayout();
+        }
+      });
+      zoomResizeObserver.observe(zoomViewport);
+    } else {
+      window.addEventListener('resize', () => {
+        if (currentZoom !== 1) applyZoomLayout();
+      });
+    }
+
+    updateZoomControls();
+  }
 })();

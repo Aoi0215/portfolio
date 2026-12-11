@@ -99,6 +99,40 @@ ul {
   gap: 16px;
 }
 
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(64, 64, 64, 0.25);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sidebar-toggle:hover {
+  background: rgba(17, 17, 17, 0.08);
+  color: var(--ink);
+}
+
+.sidebar-toggle[aria-expanded="true"] {
+  background: rgba(10, 132, 255, 0.14);
+  border-color: rgba(10, 132, 255, 0.45);
+  color: #0a66cc;
+}
+
 .brand {
   text-decoration: none;
   font-weight: 700;
@@ -429,49 +463,6 @@ body {
   object-fit: cover;
 }
 
-.cover-overlay {
-  background: rgba(0, 0, 0, 0.72);
-  color: #ffffff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.cover-ruby {
-  display: flex;
-  justify-content: center;
-  gap: 5.5cqw;
-  font-weight: 700;
-  font-size: clamp(13px, 1.75cqw, 24px);
-  margin-bottom: -0.4cqw;
-}
-
-.cover-title {
-  font-weight: 700;
-  font-size: clamp(44px, 7.8cqw, 108px);
-  line-height: 1.05;
-  letter-spacing: 0.04em;
-}
-
-.cover-affil {
-  font-weight: 700;
-  font-size: clamp(16px, 2.55cqw, 34px);
-  margin-top: 1.3cqw;
-}
-
-.cover-meta {
-  margin-top: 1.4cqw;
-  font-size: clamp(13px, 1.45cqw, 20px);
-  line-height: 1.65;
-}
-
-.cover-meta a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 /* =========================================================
    Slide 4: 「来場者数カウント自動化」とは
    ========================================================= */
@@ -520,12 +511,23 @@ body {
   align-self: center;
 }
 
+.s08-phone,
 .s09-phone {
-  padding: 10px 10px 10px 20px;
   border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+}
+
+.s08-phone img,
+.s09-phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .s09-phone .zoom-badge {
+  right: 16px;
   bottom: 42px;
 }
 
@@ -800,18 +802,8 @@ body {
     overflow: hidden;
   }
 
-  /* Slide 1 */
-  .stage-01 .cover-overlay {
-    position: absolute;
-    left: 18.8%;
-    top: 18.7%;
-    width: 62.6%;
-    height: 62.6%;
-    padding: 2cqw 3cqw;
-  }
-
-  /* Slide 2 */
-  .stage-02 .s02-photo {
+  /* Slide 1: 自己紹介 */
+  .stage-01 .s01-photo {
     position: absolute;
     left: 0;
     top: 0;
@@ -819,50 +811,94 @@ body {
     height: 100%;
   }
 
-  .stage-02 .s02-photo img {
+  .stage-01 .s01-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: left center;
   }
 
-  .stage-02 .s02-content {
+  .stage-01 .s01-content {
     position: absolute;
     left: 56.5%;
-    top: 9.5%;
+    top: 6.5%;
     right: 4%;
   }
 
-  .stage-02 .s02-heading {
-    font-size: clamp(32px, 3.8cqw, 52px);
-    margin-bottom: 1.2cqw;
+  .stage-01 .s01-heading {
+    font-size: clamp(30px, 3.6cqw, 48px);
+    margin-bottom: 0.7cqw;
   }
 
-  .stage-02 .s02-name {
-    font-size: clamp(17px, 1.9cqw, 25px);
-    font-weight: 700;
+  .stage-01 .s01-header {
+    display: grid;
+    gap: 0.35cqw;
+    padding-bottom: 0.9cqw;
     margin-bottom: 0.9cqw;
+    border-bottom: 1px solid rgba(64, 64, 64, 0.16);
   }
 
-  .stage-02 .s02-list {
-    font-size: clamp(13px, 1.24cqw, 16.5px);
+  .stage-01 .s01-name {
+    font-size: clamp(18px, 2cqw, 26px);
+    font-weight: 700;
+    margin-bottom: 0;
+  }
+
+  .stage-01 .s01-kana {
+    font-size: 0.72em;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .stage-01 .s01-affil {
+    font-size: clamp(12.5px, 1.15cqw, 15px);
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .stage-01 .s01-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45cqw;
+    margin-top: 0.2cqw;
+  }
+
+  .stage-01 .s01-chip {
+    display: inline-flex;
+    align-items: center;
+    font-size: clamp(11.5px, 1.02cqw, 13.5px);
+    padding: 0.22cqw 0.75cqw;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(64, 64, 64, 0.24);
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .stage-01 .s01-chip:hover {
+    background: #ffffff;
+    border-color: var(--ink);
+  }
+
+  .stage-01 .s01-list {
+    font-size: clamp(13px, 1.2cqw, 16px);
     line-height: 1.55;
     display: grid;
-    gap: 0.45cqw;
-    margin-bottom: 1.6cqw;
+    gap: 0.38cqw;
+    margin-bottom: 1.15cqw;
   }
 
-  .stage-02 .s02-topics-title {
-    font-size: clamp(17px, 2cqw, 26px);
+  .stage-01 .s01-topics-title {
+    font-size: clamp(16px, 1.8cqw, 23px);
     font-weight: 700;
-    margin-bottom: 0.8cqw;
+    margin-bottom: 0.55cqw;
   }
 
-  .stage-02 .s02-topics-box {
-    padding: 1.3cqw 1.8cqw;
-    border-radius: 26px;
-    font-size: clamp(13px, 1.24cqw, 16.5px);
-    line-height: 1.75;
+  .stage-01 .s01-topics-box {
+    padding: 0.95cqw 1.45cqw;
+    border-radius: 22px;
+    font-size: clamp(12.5px, 1.18cqw, 15.5px);
+    line-height: 1.65;
   }
 
   /* Slide 3 */
@@ -1269,7 +1305,6 @@ body {
     top: 48.6%;
     width: 28.0%;
     height: 51.4%;
-    border-radius: 50% 50% 0 0;
   }
 
   .stage-13 .s13-r-green {
@@ -1304,7 +1339,6 @@ body {
     top: 67.8%;
     width: 22.7%;
     height: 32.3%;
-    border-radius: 48%;
   }
 
   .stage-13 .s13-b-cyber img {
@@ -1322,11 +1356,10 @@ body {
   }
 
   .stage-13 .s13-b-aura {
-    left: 45.6%;
-    top: 4.2%;
-    width: 18.1%;
-    height: 33.2%;
-    border-radius: 50%;
+    left: 45.75%;
+    top: 4.45%;
+    width: 17.8%;
+    height: 32.7%;
   }
 
   .stage-13 .s13-b-sphere {
@@ -1342,7 +1375,6 @@ body {
     top: 38.9%;
     width: 27.2%;
     height: 47.5%;
-    border-radius: 50%;
   }
 
   .stage-13 .s13-b-cubes {
@@ -1350,7 +1382,6 @@ body {
     top: 57.2%;
     width: 27.5%;
     height: 42.8%;
-    border-radius: 48%;
   }
 
   .stage-13 .s13-r-cluster {
@@ -1407,98 +1438,107 @@ body {
     margin-bottom: 18px;
   }
 
-  /* Slide 1 Mobile */
+  /* Slide 1 Mobile: 自己紹介 */
   .stage-01 {
-    min-height: 440px;
-    display: grid;
-  }
-
-  .stage-01 .cover-quad {
-    grid-area: 1 / 1;
-    min-height: 440px;
-  }
-
-  .stage-01 .cover-overlay {
-    grid-area: 1 / 1;
-    align-self: center;
-    justify-self: center;
-    width: calc(100% - 32px);
-    max-width: 540px;
-    padding: 28px 20px;
-    z-index: 2;
-  }
-
-  .cover-ruby {
-    gap: 28px;
-    font-size: 14px;
-  }
-
-  .cover-title {
-    font-size: 52px;
-  }
-
-  .cover-affil {
-    font-size: 18px;
-    margin-top: 10px;
-  }
-
-  .cover-meta {
-    font-size: 14px;
-    margin-top: 12px;
-  }
-
-  /* Slide 2 Mobile */
-  .stage-02 {
     display: grid;
     gap: 20px;
     padding-bottom: 36px;
   }
 
-  .s02-photo {
+  .s01-photo {
     max-height: 360px;
     overflow: hidden;
   }
 
-  .s02-photo img {
+  .s01-photo img {
     width: 100%;
     max-height: 360px;
     object-fit: cover;
     object-position: center top;
   }
 
-  .s02-content {
+  .s01-content {
     padding: 0 20px;
   }
 
-  .s02-heading {
+  .s01-heading {
     font-size: 28px;
     margin-bottom: 10px;
   }
 
-  .s02-name {
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 10px;
+  .s01-header {
+    display: grid;
+    gap: 6px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(64, 64, 64, 0.16);
   }
 
-  .s02-list {
+  .s01-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 0;
+  }
+
+  .s01-kana {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .s01-affil {
+    font-size: 14px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .s01-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .s01-chip {
+    display: inline-flex;
+    align-items: center;
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(64, 64, 64, 0.24);
+    text-decoration: none;
+  }
+
+  .s01-list {
     font-size: 15px;
     display: grid;
     gap: 8px;
     margin-bottom: 18px;
   }
 
-  .s02-topics-title {
+  .s01-topics-title {
     font-size: 18px;
     font-weight: 700;
     margin-bottom: 10px;
   }
 
-  .s02-topics-box {
+  .s01-topics-box {
     padding: 14px 18px;
     border-radius: 20px;
     font-size: 15px;
     line-height: 1.8;
+  }
+
+  /* Slide 2 Mobile: 差し込み画像 */
+  .stage-02 {
+    min-height: 440px;
+    display: grid;
+  }
+
+  .stage-02 .cover-quad {
+    grid-area: 1 / 1;
+    min-height: 440px;
   }
 
   /* Slide 3 Mobile */
@@ -1800,6 +1840,7 @@ body {
 }
 
 .lightbox-figure {
+  position: relative;
   display: grid;
   justify-items: center;
   gap: 10px;
@@ -1852,12 +1893,262 @@ body {
 }
 
 .lightbox-close {
-  position: fixed;
-  top: 18px;
-  right: 18px;
+  position: absolute;
+  top: -50px;
+  right: 0;
+  z-index: 2;
 }
 
 .lightbox-close:hover,
 .lightbox-nav:hover {
   background: rgba(255, 255, 255, 0.28);
+}
+
+/* =========================================================
+   macOS Preview-style Thumbnail Sidebar
+   ========================================================= */
+.preview-sidebar {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  bottom: 0;
+  width: 196px;
+  z-index: 90;
+  background: #232325;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 12px 24px;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.24s ease, visibility 0.24s ease;
+}
+
+body.sidebar-open .preview-sidebar {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.preview-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.preview-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+
+.preview-sidebar-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.preview-thumb-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #d1d1d6;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.preview-thumb-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.preview-thumb-frame {
+  position: relative;
+  width: 156px;
+  height: 87.75px;
+  background: var(--bg-paper);
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  outline: 2px solid transparent;
+  transition: outline-color 0.15s ease;
+}
+
+.preview-thumb-btn.is-active .preview-thumb-frame {
+  outline: 3px solid #0a84ff;
+}
+
+.preview-thumb-canvas {
+  width: 1280px;
+  height: 720px;
+  transform: scale(0.121875);
+  transform-origin: top left;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.preview-thumb-canvas .zoom-badge,
+.preview-thumb-canvas .video-controls {
+  display: none !important;
+}
+
+.preview-thumb-num {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: #b8b8be;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.preview-thumb-btn.is-active .preview-thumb-num {
+  background: #0a84ff;
+  color: #ffffff;
+}
+
+.preview-sidebar-backdrop {
+  position: fixed;
+  inset: var(--nav-h) 0 0 0;
+  z-index: 85;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.preview-sidebar-backdrop[hidden] {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .page-content {
+    transition: padding-left 0.24s ease;
+  }
+
+  body.sidebar-open .page-content {
+    padding-left: 196px;
+  }
+
+  .preview-sidebar-backdrop {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   Slide-Only Zoom Viewport & Floating Controls
+   ========================================================= */
+.slides-zoom-viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+}
+
+.slides-zoom-sizer {
+  margin: 0 auto;
+  position: relative;
+}
+
+.slides-zoom-inner {
+  width: 100%;
+}
+
+.slides-zoom-inner.is-zoomed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  will-change: transform;
+}
+
+.slide-page-indicator {
+  position: fixed;
+  top: calc(var(--nav-h) + 14px);
+  right: 20px;
+  z-index: 80;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(30, 30, 32, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  color: #f5f5f7;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.slide-zoom-controls {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(30, 30, 32, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  color: #f5f5f7;
+}
+
+.szc-btn,
+.szc-reset {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.szc-btn {
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+}
+
+.szc-reset {
+  min-width: 54px;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.szc-btn:hover:not(:disabled),
+.szc-reset:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.szc-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 639px) {
+  .slide-page-indicator {
+    top: calc(var(--nav-h) + 10px);
+    right: 12px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .slide-zoom-controls {
+    right: 12px;
+    bottom: 12px;
+  }
 }
