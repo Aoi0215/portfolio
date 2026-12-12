@@ -222,7 +222,7 @@
     showSlide(index);
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
-    closeBtn?.focus();
+    closeBtn?.focus({ preventScroll: true });
   }
 
   function closeLightbox() {
@@ -235,7 +235,7 @@
       lightboxImg.src = '';
     }
     if (lastFocused && typeof lastFocused.focus === 'function') {
-      lastFocused.focus();
+      lastFocused.focus({ preventScroll: true });
     }
   }
 
@@ -399,7 +399,7 @@
       if (e.key === 'Escape' && document.body.classList.contains('sidebar-open') && (!lightbox || lightbox.hidden)) {
         if (window.innerWidth < 960 || previewSidebar.contains(document.activeElement)) {
           setSidebarOpen(false);
-          sidebarToggle.focus();
+          sidebarToggle.focus({ preventScroll: true });
         }
       }
     });
@@ -425,7 +425,7 @@
     }
   }
 
-  // 6. Slide-Only Zoom (Buttons + Mobile Pinch + Trackpad Pinch)
+  // 6. Slide-Only Zoom (Buttons + Mobile Pinch + Trackpad Pinch + Mobile Fit-to-Width)
   const zoomViewport = document.getElementById('slides-zoom-viewport');
   const zoomSizer = document.getElementById('slides-zoom-sizer');
   const zoomInner = document.getElementById('slides-zoom-inner');
@@ -434,23 +434,38 @@
   const zoomResetBtn = document.getElementById('zoom-reset-btn');
 
   if (zoomViewport && zoomSizer && zoomInner && zoomInBtn && zoomOutBtn && zoomResetBtn) {
-    const MIN_ZOOM = 0.5;
-    const MAX_ZOOM = 2.5;
+    const MOBILE_BREAKPOINT = 960;
     const ZOOM_STEP = 0.25;
     let currentZoom = 1;
 
+    function isMobileFitMode() {
+      return (zoomViewport.clientWidth || window.innerWidth) < MOBILE_BREAKPOINT;
+    }
+
+    function getMinZoom() {
+      return isMobileFitMode() ? 1 : 0.5;
+    }
+
+    function getMaxZoom() {
+      return isMobileFitMode() ? 3 : 2.5;
+    }
+
     function clampZoom(val) {
-      return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(val * 100) / 100));
+      return Math.min(getMaxZoom(), Math.max(getMinZoom(), Math.round(val * 100) / 100));
     }
 
     function updateZoomControls() {
       zoomResetBtn.textContent = `${Math.round(currentZoom * 100)}%`;
-      zoomOutBtn.disabled = currentZoom <= MIN_ZOOM + 0.001;
-      zoomInBtn.disabled = currentZoom >= MAX_ZOOM - 0.001;
+      zoomOutBtn.disabled = currentZoom <= getMinZoom() + 0.001;
+      zoomInBtn.disabled = currentZoom >= getMaxZoom() - 0.001;
     }
 
     function applyZoomLayout() {
-      if (Math.abs(currentZoom - 1) < 0.001) {
+      const availableW = zoomViewport.clientWidth || window.innerWidth;
+      const mobileFit = availableW < MOBILE_BREAKPOINT;
+      currentZoom = clampZoom(currentZoom);
+
+      if (!mobileFit && Math.abs(currentZoom - 1) < 0.001) {
         currentZoom = 1;
         zoomInner.classList.remove('is-zoomed');
         zoomInner.style.width = '';
@@ -461,15 +476,17 @@
         return;
       }
 
-      const availableW = zoomViewport.clientWidth || window.innerWidth;
-      const baseWidth = Math.min(1280, availableW);
+      const baseWidth = mobileFit ? 1280 : Math.min(1280, availableW);
+      const fitScale = mobileFit ? availableW / 1280 : 1;
+      const effectiveScale = fitScale * currentZoom;
+
       zoomInner.classList.add('is-zoomed');
       zoomInner.style.width = `${baseWidth}px`;
-      zoomInner.style.transform = `scale(${currentZoom})`;
+      zoomInner.style.transform = `scale(${effectiveScale})`;
 
       const baseHeight = zoomInner.scrollHeight;
-      zoomSizer.style.width = `${baseWidth * currentZoom}px`;
-      zoomSizer.style.height = `${baseHeight * currentZoom}px`;
+      zoomSizer.style.width = `${baseWidth * effectiveScale}px`;
+      zoomSizer.style.height = `${baseHeight * effectiveScale}px`;
       updateZoomControls();
     }
 
@@ -567,17 +584,15 @@
 
     if ('ResizeObserver' in window) {
       const zoomResizeObserver = new ResizeObserver(() => {
-        if (currentZoom !== 1) {
-          applyZoomLayout();
-        }
+        applyZoomLayout();
       });
       zoomResizeObserver.observe(zoomViewport);
     } else {
       window.addEventListener('resize', () => {
-        if (currentZoom !== 1) applyZoomLayout();
+        applyZoomLayout();
       });
     }
 
-    updateZoomControls();
+    applyZoomLayout();
   }
 })();

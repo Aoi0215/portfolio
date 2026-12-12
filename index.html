@@ -20,17 +20,6 @@
   <header class="site-header" id="site-header">
     <div class="header-inner">
       <div class="header-left">
-        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="サムネイルサイドバーを表示"
-          aria-expanded="false" aria-controls="preview-sidebar" title="サイドバーを表示 / 非表示">
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <rect x="2.25" y="3.25" width="15.5" height="13.5" rx="2.5" stroke="currentColor" stroke-width="1.6" />
-            <line x1="7.5" y1="3.5" x2="7.5" y2="16.5" stroke="currentColor" stroke-width="1.6" />
-            <line x1="4.5" y1="6.5" x2="5.7" y2="6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            <line x1="4.5" y1="9.2" x2="5.7" y2="9.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            <line x1="4.5" y1="11.9" x2="5.7" y2="11.9" stroke="currentColor" stroke-width="1.5"
-              stroke-linecap="round" />
-          </svg>
-        </button>
         <a href="#profile" class="brand">鈴木 蒼 | Portfolio</a>
       </div>
 
@@ -364,7 +353,6 @@
                     <img src="assets/images/phyzmo-s7-1.webp" alt="Phyzmo ギミック活用の立体パズル" loading="lazy">
                     <span class="zoom-badge">拡大</span>
                   </button>
-                  <img src="assets/images/ring-15.webp" alt="" class="ring-overlay s07-r1" aria-hidden="true">
                   <p class="s07-cap s07-cap-1">・ギミック活用の立体パズル</p>
                 </div>
 
@@ -375,7 +363,6 @@
                     <img src="assets/images/phyzmo-s7-2.webp" alt="Phyzmo 多彩なステージ＆Creativeモード" loading="lazy">
                     <span class="zoom-badge">拡大</span>
                   </button>
-                  <img src="assets/images/ring-17.webp" alt="" class="ring-overlay s07-r2" aria-hidden="true">
                   <p class="s07-cap s07-cap-2">・多彩なステージ＆Creativeモード</p>
                 </div>
 
@@ -386,7 +373,6 @@
                     <img src="assets/images/phyzmo-s7-3.webp" alt="Phyzmo ブロック操作＆物理演算" loading="lazy">
                     <span class="zoom-badge">拡大</span>
                   </button>
-                  <img src="assets/images/ring-19.webp" alt="" class="ring-overlay s07-r3" aria-hidden="true">
                   <p class="s07-cap s07-cap-3">・ブロック操作＆物理演算</p>
                 </div>
               </div>
@@ -406,7 +392,7 @@
                     <div class="meta-block">
                       <p><span class="u-label">ゲームコンセプト</span>：</p>
                       <ul class="dot-list">
-                        <li>・多種多様なブロックを「<strong>動かす・まわす・くっつける</strong>」ことで、<br>ボールをゴール（旗）へ導くパズルゲーム。</li>
+                        <li>・多種多様なブロックを「<strong>動かす・まわす・<br>　くっつける</strong>」ことで、物理法則を活かして<br>　ボールをゴール（旗）へ導くパズルゲーム。</li>
                       </ul>
                     </div>
 
@@ -445,11 +431,6 @@
                     <span class="zoom-badge">拡大</span>
                   </button>
 
-                  <img src="assets/images/ring-22-small.webp" alt="" class="ring-overlay s08-ring22 s08-r2"
-                    aria-hidden="true">
-                  <img src="assets/images/ring-22-large.webp" alt="" class="ring-overlay s08-ring22 s08-r1"
-                    aria-hidden="true">
-
                   <button type="button" class="zoomable s08-phone" data-src="assets/images/phyzmo-3.webp"
                     data-caption="Phyzmo：ゲーム画面と半透明UI">
                     <img src="assets/images/phyzmo-3.webp" alt="Phyzmo スマホプレイ画面" loading="lazy">
@@ -480,7 +461,7 @@
 
                       <p class="u-subhead">状態がひと目でわかる実行時アニメーション</p>
                       <p class="challenge-p">
-                        物理シミュレーションの実行中は<strong>UIにアニメーションを追加</strong>。現在「配置中」なのか「実行中」なのかが、直感的にわかるよう工夫しています。
+                        物理シミュレーションの実行中は<strong>UIにアニメーションを追加</strong>。現在「配置中」なのか「実行中」なのかが、視覚的に直感でわかるよう工夫しています。
                       </p>
                     </div>
 
@@ -829,6 +810,18 @@
       <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="次の画像">&#10095;</button>
     </div>
   </div>
+
+  <!-- Floating Sidebar Toggle (Top-Left of Slide Area) -->
+  <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="サムネイルサイドバーを表示"
+    aria-expanded="false" aria-controls="preview-sidebar" title="サイドバーを表示 / 非表示">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <rect x="2.25" y="3.25" width="15.5" height="13.5" rx="2.5" stroke="currentColor" stroke-width="1.6" />
+      <line x1="7.5" y1="3.5" x2="7.5" y2="16.5" stroke="currentColor" stroke-width="1.6" />
+      <line x1="4.5" y1="6.5" x2="5.7" y2="6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      <line x1="4.5" y1="9.2" x2="5.7" y2="9.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      <line x1="4.5" y1="11.9" x2="5.7" y2="11.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+  </button>
 
   <!-- Floating Page Indicator -->
   <div class="slide-page-indicator" id="slide-page-indicator" aria-live="polite" aria-label="現在のページ">
