@@ -1656,6 +1656,12 @@ body.sidebar-open .preview-sidebar {
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.slides-zoom-viewport::-webkit-scrollbar {
+  display: none;
 }
 
 @media (pointer: fine) {
@@ -1811,9 +1817,9 @@ body.sidebar-open .preview-sidebar {
   z-index: 75;
   overflow-x: auto;
   overflow-y: hidden;
-  background: rgba(30, 30, 32, 0.92);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  scrollbar-color: rgba(255, 255, 255, 0.45) rgba(30, 30, 32, 0.92);
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.14);
+  scrollbar-color: rgba(0, 0, 0, 0.35) #ffffff;
   transition: left 0.24s ease;
 }
 
@@ -1830,18 +1836,18 @@ body.sidebar-open .preview-sidebar {
 }
 
 .slide-hscroll-bar::-webkit-scrollbar-track {
-  background: transparent;
+  background: #ffffff;
 }
 
 .slide-hscroll-bar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.42);
+  background: rgba(0, 0, 0, 0.35);
   border-radius: 999px;
   border: 3px solid transparent;
   background-clip: content-box;
 }
 
 .slide-hscroll-bar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(0, 0, 0, 0.55);
   border: 3px solid transparent;
   background-clip: content-box;
 }
