@@ -1411,7 +1411,7 @@ body {
   z-index: 300;
   display: grid;
   place-items: center;
-  padding: 20px;
+  padding: max(16px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
 }
 
 .lightbox-backdrop {
@@ -1423,8 +1423,8 @@ body {
 .lightbox-dialog {
   position: relative;
   z-index: 1;
-  max-width: min(1100px, 94vw);
-  max-height: 90vh;
+  max-width: min(1100px, 100%);
+  max-height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1436,11 +1436,14 @@ body {
   display: grid;
   justify-items: center;
   gap: 10px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .lightbox-figure img {
-  max-width: min(1040px, 86vw);
-  max-height: 78vh;
+  max-width: min(1040px, calc(100vw - 132px));
+  max-height: calc(100vh - 110px);
+  max-height: calc(100dvh - 110px);
   width: auto;
   height: auto;
   border-radius: 8px;
@@ -1448,13 +1451,14 @@ body {
 }
 
 .custom-video-player.is-lightbox {
-  max-width: min(1040px, 86vw);
+  max-width: min(1040px, calc(100vw - 132px));
   border-radius: 8px;
 }
 
 .custom-video-player.is-lightbox video {
-  max-width: min(1040px, 86vw);
-  max-height: 72vh;
+  max-width: min(1040px, calc(100vw - 132px));
+  max-height: calc(100vh - 160px);
+  max-height: calc(100dvh - 160px);
   width: auto;
   height: auto;
 }
@@ -1472,6 +1476,7 @@ body {
 
 .lightbox-close,
 .lightbox-nav {
+  flex-shrink: 0;
   background: rgba(255, 255, 255, 0.14);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -1485,10 +1490,11 @@ body {
 }
 
 .lightbox-close {
-  position: absolute;
-  top: -50px;
-  right: 0;
-  z-index: 2;
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 310;
+  background: rgba(20, 20, 22, 0.72);
 }
 
 .lightbox-close:hover,
@@ -1784,5 +1790,30 @@ body.sidebar-open .preview-sidebar {
   .slide-zoom-controls {
     right: 12px;
     bottom: 12px;
+  }
+
+  .lightbox-figure img,
+  .custom-video-player.is-lightbox,
+  .custom-video-player.is-lightbox video {
+    max-width: calc(100vw - 24px);
+  }
+
+  .lightbox-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+    background: rgba(20, 20, 22, 0.72);
+    z-index: 310;
+  }
+
+  .lightbox-prev {
+    left: max(8px, env(safe-area-inset-left));
+  }
+
+  .lightbox-next {
+    right: max(8px, env(safe-area-inset-right));
   }
 }
