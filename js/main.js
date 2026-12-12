@@ -462,31 +462,19 @@
 
     function applyZoomLayout() {
       const availableW = zoomViewport.clientWidth || window.innerWidth;
-      const mobileFit = availableW < MOBILE_BREAKPOINT;
       currentZoom = clampZoom(currentZoom);
 
-      if (!mobileFit && Math.abs(currentZoom - 1) < 0.001) {
+      if (Math.abs(currentZoom - 1) < 0.001) {
         currentZoom = 1;
-        zoomInner.classList.remove('is-zoomed');
-        zoomInner.style.width = '';
-        zoomInner.style.transform = '';
+        zoomSizer.classList.remove('is-zoomed');
         zoomSizer.style.width = '';
-        zoomSizer.style.height = '';
         updateZoomControls();
         return;
       }
 
-      const baseWidth = mobileFit ? 1280 : Math.min(1280, availableW);
-      const fitScale = mobileFit ? availableW / 1280 : 1;
-      const effectiveScale = fitScale * currentZoom;
-
-      zoomInner.classList.add('is-zoomed');
-      zoomInner.style.width = `${baseWidth}px`;
-      zoomInner.style.transform = `scale(${effectiveScale})`;
-
-      const baseHeight = zoomInner.scrollHeight;
-      zoomSizer.style.width = `${baseWidth * effectiveScale}px`;
-      zoomSizer.style.height = `${baseHeight * effectiveScale}px`;
+      const baseWidth = Math.min(1280, availableW);
+      zoomSizer.classList.add('is-zoomed');
+      zoomSizer.style.width = `${Math.round(baseWidth * currentZoom)}px`;
       updateZoomControls();
     }
 
@@ -545,15 +533,18 @@
         if (zoomRafId) return;
         zoomRafId = window.requestAnimationFrame(() => {
           zoomRafId = 0;
-          applyZoomLayout();
+          if (currentZoom !== 1) {
+            applyZoomLayout();
+          }
         });
       };
       const zoomResizeObserver = new ResizeObserver(scheduleZoomLayout);
       zoomResizeObserver.observe(zoomViewport);
-      zoomResizeObserver.observe(zoomInner);
     } else {
       window.addEventListener('resize', () => {
-        applyZoomLayout();
+        if (currentZoom !== 1) {
+          applyZoomLayout();
+        }
       });
     }
 

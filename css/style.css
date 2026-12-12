@@ -169,19 +169,18 @@ body {
 }
 
 .slide {
-  max-width: 1280px;
-  margin: 0 auto clamp(16px, 2.8vw, 20px);
+  width: 100%;
+  margin: 0 auto 1.4%;
   background: var(--bg-paper);
   border-bottom: 1px solid rgba(64, 64, 64, 0.12);
   overflow-x: clip;
 }
 
 .slide:first-of-type {
-  margin-top: clamp(16px, 2.8vw, 20px);
+  margin-top: 1.4%;
 }
 
 .slide-stage {
-  max-width: 1280px;
   width: 100%;
   margin: 0 auto;
   position: relative;
@@ -189,46 +188,46 @@ body {
 }
 
 .editorial-stage {
-  padding: 48px 56px 56px;
+  padding: 3.75cqw 4.375cqw 4.375cqw;
 }
 
 .slide-h2 {
-  font-size: clamp(26px, 3.6cqw, 48px);
+  font-size: 3.6cqw;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: 0.01em;
-  margin-bottom: 28px;
+  margin-bottom: 2.2cqw;
 }
 
 .u-label {
   font-weight: 700;
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: 0.25em;
   text-decoration-thickness: 1.5px;
 }
 
 .u-strong {
   font-weight: 700;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 0.2em;
   text-decoration-thickness: 1.5px;
 }
 
 .u-subhead {
   font-weight: 700;
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: 0.25em;
   text-decoration-thickness: 1.5px;
-  margin-top: 12px;
-  margin-bottom: 2px;
+  margin-top: 0.94cqw;
+  margin-bottom: 0.16cqw;
 }
 
 .u-takeaway {
   font-weight: 700;
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: 0.25em;
   text-decoration-thickness: 1.5px;
-  margin-top: 14px;
+  margin-top: 1.1cqw;
 }
 
 .doc-link {
@@ -248,7 +247,7 @@ body {
 
 .outline-box {
   border: 1.5px solid var(--stroke-box);
-  border-radius: 26px;
+  border-radius: 2cqw;
   background: transparent;
 }
 
@@ -260,19 +259,19 @@ body {
 
 .editorial-meta {
   display: grid;
-  gap: 8px;
-  font-size: clamp(14.5px, 1.35cqw, 17.5px);
+  gap: 0.625cqw;
+  font-size: 1.35cqw;
   line-height: 1.65;
 }
 
 .meta-block {
   display: grid;
-  gap: 4px;
+  gap: 0.3125cqw;
 }
 
 .dot-list {
   display: grid;
-  gap: 5px;
+  gap: 0.39cqw;
 }
 
 .dot-list.compact {
@@ -327,52 +326,52 @@ body {
 
 .white-shadow-frame {
   background: #ffffff;
-  padding: 12px;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+  padding: 0.94cqw;
+  box-shadow: 0 1.1cqw 2.34cqw rgba(0, 0, 0, 0.22);
 }
 
 .rounded-shot {
-  border-radius: 26px;
+  border-radius: 2cqw;
   overflow: hidden;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 0.47cqw 1.4cqw rgba(0, 0, 0, 0.08);
 }
 
 .shot-cap {
-  font-size: 13.5px;
+  font-size: 1.05cqw;
   color: var(--ink-muted);
-  margin-top: 8px;
+  margin-top: 0.625cqw;
   text-align: center;
 }
 
 .shot-cap-right {
   text-align: right;
-  padding-right: 16px;
+  padding-right: 1.25cqw;
 }
 
 .overlay-pill {
   position: absolute;
   background: rgba(0, 0, 0, 0.78);
   color: #ffffff;
-  font-size: 12px;
-  padding: 4px 12px;
-  border-radius: 10px;
+  font-size: 0.94cqw;
+  padding: 0.31cqw 0.94cqw;
+  border-radius: 0.78cqw;
   pointer-events: none;
   z-index: 4;
 }
 
 .pill-top-right {
-  top: 10px;
-  right: 10px;
+  top: 0.78cqw;
+  right: 0.78cqw;
 }
 
 .pill-bottom-right {
-  right: 10px;
-  bottom: 10px;
+  right: 0.78cqw;
+  bottom: 0.78cqw;
 }
 
 .pill-light-bottom-right {
-  right: 14px;
-  bottom: 12px;
+  right: 1.1cqw;
+  bottom: 0.94cqw;
   background: rgba(255, 255, 255, 0.88);
   color: var(--ink);
   font-weight: 500;
@@ -382,14 +381,14 @@ body {
 .phone-frame {
   position: relative;
   background: #141414;
-  border-radius: 24px;
-  padding: 9px 10px 9px 18px;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+  border-radius: 1.875cqw;
+  padding: 0.7cqw 0.78cqw 0.7cqw 1.4cqw;
+  box-shadow: 0 0.94cqw 2.03cqw rgba(0, 0, 0, 0.24);
   overflow: hidden;
 }
 
 .phone-frame img {
-  border-radius: 15px;
+  border-radius: 1.17cqw;
   display: block;
   width: 100%;
   height: 100%;
@@ -398,11 +397,11 @@ body {
 
 .phone-speaker {
   position: absolute;
-  left: 6px;
+  left: 0.47cqw;
   top: 50%;
   transform: translateY(-50%);
-  width: 4px;
-  height: 36px;
+  width: 0.31cqw;
+  height: 2.8cqw;
   background: #3a3a3a;
   border-radius: 99px;
   z-index: 3;
@@ -442,7 +441,7 @@ body {
 .s04-grid {
   display: grid;
   grid-template-columns: minmax(0, 48%) minmax(0, 1fr);
-  gap: 44px;
+  gap: 3.44cqw;
   align-items: center;
 }
 
@@ -452,30 +451,30 @@ body {
 .two-col-challenges {
   display: grid;
   grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
-  gap: 40px;
+  gap: 3.125cqw;
   align-items: start;
 }
 
 .challenge-col {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 1.4cqw;
   min-width: 0;
 }
 
 .challenge-text {
-  font-size: clamp(14px, 1.22cqw, 16px);
+  font-size: 1.22cqw;
   line-height: 1.62;
 }
 
 .challenge-h3 {
-  font-size: clamp(15px, 1.3cqw, 17px);
+  font-size: 1.3cqw;
   font-weight: 700;
-  margin-bottom: 4px;
+  margin-bottom: 0.31cqw;
 }
 
 .challenge-group-title {
-  margin-top: 10px;
+  margin-top: 0.78cqw;
   font-weight: 500;
 }
 
@@ -486,9 +485,9 @@ body {
 
 .s08-phone,
 .s09-phone {
-  border-radius: 26px;
+  border-radius: 2cqw;
   overflow: hidden;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 0.94cqw 2.03cqw rgba(0, 0, 0, 0.22);
 }
 
 .s08-phone img,
@@ -500,15 +499,15 @@ body {
 }
 
 .s09-phone .zoom-badge {
-  right: 16px;
-  bottom: 42px;
+  right: 1.25cqw;
+  bottom: 3.3cqw;
 }
 
 /* =========================================================
    Slide 6: 映像はこちら
    ========================================================= */
 .stage-06 {
-  min-height: 540px;
+  min-height: 42.2cqw;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -532,8 +531,8 @@ body {
 }
 
 .s06-blue-bottom {
-  height: 18px;
-  margin-top: 14px;
+  height: 1.4cqw;
+  margin-top: 1.1cqw;
   background: var(--accent-sky);
 }
 
@@ -541,46 +540,46 @@ body {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 54px 56px;
+  padding: 4.22cqw 4.375cqw;
   display: grid;
   grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
-  gap: 40px;
+  gap: 3.125cqw;
   align-items: center;
 }
 
 .s06-left {
   display: grid;
-  gap: 18px;
+  gap: 1.4cqw;
 }
 
 .s06-title {
-  margin-bottom: 6px;
+  margin-bottom: 0.47cqw;
 }
 
 .s06-link-box {
-  font-size: 15px;
+  font-size: 1.17cqw;
   line-height: 1.7;
 }
 
 .s06-drive-note {
-  margin-top: 6px;
+  margin-top: 0.47cqw;
   text-align: center;
-  font-size: 14.5px;
+  font-size: 1.13cqw;
 }
 
 .s06-privacy-note {
-  font-size: 13.5px;
+  font-size: 1.05cqw;
   color: var(--ink-muted);
   background: rgba(255, 255, 255, 0.55);
   border: 1px solid rgba(64, 64, 64, 0.2);
-  border-radius: 12px;
-  padding: 10px 14px;
+  border-radius: 0.94cqw;
+  padding: 0.78cqw 1.1cqw;
 }
 
 .s06-video-card {
   background: #ffffff;
-  padding: 16px;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
+  padding: 1.25cqw;
+  box-shadow: 0 1.1cqw 2.5cqw rgba(0, 0, 0, 0.16);
 }
 
 .custom-video-player {
@@ -657,54 +656,74 @@ body {
   background: rgba(255, 255, 255, 0.24);
 }
 
+.slide-stage .video-controls {
+  gap: 0.78cqw;
+  padding: 0.625cqw 0.94cqw;
+  font-size: 0.98cqw;
+}
+
+.slide-stage .vc-btn {
+  padding: 0.31cqw 0.625cqw;
+  font-size: 1.02cqw;
+}
+
+.slide-stage .vc-play {
+  min-width: 2.34cqw;
+  font-size: 1.1cqw;
+}
+
+.slide-stage .vc-expand.zoomable {
+  padding: 0.31cqw 0.78cqw;
+}
+
 /* =========================================================
    Slides 11 & 12: 公式ガイドマップ / 反省フォーム報告書
    ========================================================= */
 .two-col-text {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 44px;
-  margin-bottom: 30px;
-  font-size: clamp(14.5px, 1.28vw, 16.5px);
+  gap: 3.44cqw;
+  margin-bottom: 2.34cqw;
+  font-size: 1.28cqw;
   line-height: 1.65;
 }
 
 .text-col {
   display: grid;
-  gap: 6px;
+  gap: 0.47cqw;
   align-content: start;
 }
 
 .s12-pdf-row {
-  margin-top: 6px;
+  margin-top: 0.47cqw;
   font-weight: 700;
 }
 
 .s11-gallery {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 28px;
+  gap: 2.19cqw;
 }
 
 .white-card-shot {
-  border-radius: 20px;
+  border-radius: 1.56cqw;
   overflow: hidden;
   background: #ffffff;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 0.31cqw 1.25cqw rgba(0, 0, 0, 0.06);
 }
 
 .s12-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  padding: 0 28px;
+  gap: 2.19cqw;
+  padding: 0 2.19cqw;
 }
 
 .a4-shot {
-  border-radius: 18px;
+  border-radius: 1.4cqw;
   overflow: hidden;
   background: #ffffff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 0.47cqw 1.4cqw rgba(0, 0, 0, 0.08);
 }
 
 /* =========================================================
@@ -713,17 +732,17 @@ body {
 .s14-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 28px 44px;
+  gap: 2.19cqw 3.44cqw;
 }
 
 .s14-box {
-  padding: 26px 30px;
-  border-radius: 30px;
+  padding: 2.03cqw 2.34cqw;
+  border-radius: 2.34cqw;
   display: grid;
-  gap: 6px;
+  gap: 0.47cqw;
   align-content: center;
-  min-height: 148px;
-  font-size: clamp(14.5px, 1.25vw, 16.5px);
+  min-height: 11.56cqw;
+  font-size: 1.25cqw;
 }
 
 .s14-box-title {
@@ -731,24 +750,24 @@ body {
 }
 
 .s14-note {
-  margin-top: 4px;
-  font-size: 14px;
+  margin-top: 0.31cqw;
+  font-size: 1.09cqw;
 }
 
 .s14-closing-row {
   display: flex;
   justify-content: flex-end;
-  margin-top: 32px;
+  margin-top: 2.5cqw;
 }
 
 .s14-closing {
-  max-width: 560px;
-  font-size: clamp(14.5px, 1.3vw, 16.5px);
+  max-width: 43.75cqw;
+  font-size: 1.3cqw;
   line-height: 1.75;
 }
 
 .s14-mail {
-  margin-top: 10px;
+  margin-top: 0.78cqw;
 }
 
 .site-footer {
@@ -799,7 +818,7 @@ body {
   }
 
   .stage-01 .s01-heading {
-    font-size: clamp(30px, 3.6cqw, 48px);
+    font-size: 3.6cqw;
     margin-bottom: 0.7cqw;
   }
 
@@ -812,7 +831,7 @@ body {
   }
 
   .stage-01 .s01-name {
-    font-size: clamp(18px, 2cqw, 26px);
+    font-size: 2cqw;
     font-weight: 700;
     margin-bottom: 0;
   }
@@ -824,7 +843,7 @@ body {
   }
 
   .stage-01 .s01-affil {
-    font-size: clamp(12.5px, 1.15cqw, 15px);
+    font-size: 1.15cqw;
     color: var(--ink-muted);
     font-weight: 500;
   }
@@ -839,7 +858,7 @@ body {
   .stage-01 .s01-chip {
     display: inline-flex;
     align-items: center;
-    font-size: clamp(11.5px, 1.02cqw, 13.5px);
+    font-size: 1.02cqw;
     padding: 0.22cqw 0.75cqw;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.7);
@@ -854,7 +873,7 @@ body {
   }
 
   .stage-01 .s01-list {
-    font-size: clamp(13px, 1.2cqw, 16px);
+    font-size: 1.2cqw;
     line-height: 1.55;
     display: grid;
     gap: 0.38cqw;
@@ -862,15 +881,15 @@ body {
   }
 
   .stage-01 .s01-topics-title {
-    font-size: clamp(16px, 1.8cqw, 23px);
+    font-size: 1.8cqw;
     font-weight: 700;
     margin-bottom: 0.55cqw;
   }
 
   .stage-01 .s01-topics-box {
     padding: 0.95cqw 1.45cqw;
-    border-radius: 22px;
-    font-size: clamp(12.5px, 1.18cqw, 15.5px);
+    border-radius: 1.72cqw;
+    font-size: 1.18cqw;
     line-height: 1.65;
   }
 
@@ -921,7 +940,7 @@ body {
 
   .stage-03 .s03-cap {
     position: absolute;
-    font-size: clamp(12px, 1.15cqw, 16px);
+    font-size: 1.15cqw;
     z-index: 4;
   }
 
@@ -949,13 +968,13 @@ body {
   }
 
   .stage-03 .s03-title {
-    font-size: clamp(28px, 3.1cqw, 44px);
+    font-size: 3.1cqw;
     font-weight: 700;
     line-height: 1.25;
   }
 
   .stage-03 .s03-sub {
-    font-size: clamp(16px, 2cqw, 28px);
+    font-size: 2cqw;
     font-weight: 700;
     margin-top: 0.7cqw;
   }
@@ -970,7 +989,7 @@ body {
   }
 
   .stage-07 .s07-title {
-    font-size: clamp(26px, 3.05cqw, 42px);
+    font-size: 3.05cqw;
     font-weight: 700;
     line-height: 1.35;
   }
@@ -978,7 +997,7 @@ body {
   .stage-07 .s07-sub {
     margin-left: 19.7%;
     margin-top: 2.2cqw;
-    font-size: clamp(15px, 1.65cqw, 24px);
+    font-size: 1.65cqw;
     font-weight: 700;
     line-height: 1.5;
   }
@@ -1040,7 +1059,7 @@ body {
 
   .stage-07 .s07-cap {
     position: absolute;
-    font-size: clamp(11.5px, 1.08cqw, 15px);
+    font-size: 1.08cqw;
     z-index: 10;
   }
 
@@ -1069,7 +1088,7 @@ body {
   }
 
   .stage-08 .s08-title {
-    font-size: clamp(26px, 3.1cqw, 42px);
+    font-size: 3.1cqw;
     font-weight: 700;
   }
 
@@ -1079,7 +1098,7 @@ body {
   }
 
   .stage-08 .s08-meta {
-    font-size: clamp(12.5px, 1.24cqw, 16.5px);
+    font-size: 1.24cqw;
     line-height: 1.55;
     gap: 0.65cqw;
   }
@@ -1198,7 +1217,7 @@ body {
   }
 
   .stage-10 .s10-title {
-    font-size: clamp(24px, 2.85cqw, 38px);
+    font-size: 2.85cqw;
     font-weight: 700;
     line-height: 1.3;
   }
@@ -1209,13 +1228,13 @@ body {
   }
 
   .stage-10 .s10-sub {
-    font-size: clamp(15px, 1.75cqw, 24px);
+    font-size: 1.75cqw;
     font-weight: 700;
     margin-bottom: 1.2cqw;
   }
 
   .stage-10 .s10-meta {
-    font-size: clamp(12px, 1.16cqw, 15.5px);
+    font-size: 1.16cqw;
     line-height: 1.52;
     gap: 0.65cqw;
   }
@@ -1225,7 +1244,7 @@ body {
     position: absolute;
     left: 4.7%;
     top: 11.5%;
-    font-size: clamp(26px, 3.4cqw, 46px);
+    font-size: 3.4cqw;
     font-weight: 700;
     z-index: 5;
   }
@@ -1623,20 +1642,18 @@ body.sidebar-open .preview-sidebar {
 }
 
 .slides-zoom-sizer {
+  width: 100%;
+  max-width: 1280px;
   margin: 0 auto;
   position: relative;
 }
 
-.slides-zoom-inner {
-  width: 100%;
+.slides-zoom-sizer.is-zoomed {
+  max-width: none;
 }
 
-.slides-zoom-inner.is-zoomed {
-  position: absolute;
-  top: 0;
-  left: 0;
-  transform-origin: top left;
-  will-change: transform;
+.slides-zoom-inner {
+  width: 100%;
 }
 
 .sidebar-toggle {
