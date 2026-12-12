@@ -986,6 +986,7 @@ body {
     top: 8.89%;
     width: 47.50%;
     z-index: 10;
+    pointer-events: none;
   }
 
   .stage-07 .s07-title {
@@ -1061,6 +1062,7 @@ body {
     position: absolute;
     font-size: 1.08cqw;
     z-index: 10;
+    pointer-events: none;
   }
 
   .stage-07 .s07-cap-1 {
@@ -1085,6 +1087,11 @@ body {
     top: 11.21%;
     width: 53.12%;
     z-index: 6;
+    pointer-events: none;
+  }
+
+  .stage-08 .s08-left a {
+    pointer-events: auto;
   }
 
   .stage-08 .s08-title {
