@@ -458,6 +458,7 @@
       zoomResetBtn.textContent = `${Math.round(currentZoom * 100)}%`;
       zoomOutBtn.disabled = currentZoom <= getMinZoom() + 0.001;
       zoomInBtn.disabled = currentZoom >= getMaxZoom() - 0.001;
+      zoomViewport.classList.toggle('is-pannable', currentZoom > 1.001);
     }
 
     function applyZoomLayout() {
@@ -501,31 +502,122 @@
       window.scrollBy({ top: targetClientY - focusY, left: 0, behavior: 'instant' });
     }
 
-    zoomInBtn.addEventListener('click', () => {
+    function stepZoomIn() {
       const next = Math.floor((currentZoom + ZOOM_STEP + 0.001) / ZOOM_STEP) * ZOOM_STEP;
       setZoom(next);
-    });
+    }
 
-    zoomOutBtn.addEventListener('click', () => {
+    function stepZoomOut() {
       const next = Math.ceil((currentZoom - ZOOM_STEP - 0.001) / ZOOM_STEP) * ZOOM_STEP;
       setZoom(next);
-    });
+    }
 
+    zoomInBtn.addEventListener('click', stepZoomIn);
+    zoomOutBtn.addEventListener('click', stepZoomOut);
     zoomResetBtn.addEventListener('click', () => {
       setZoom(1);
     });
 
-    // Trackpad pinch (wheel + ctrlKey) inside slide area only
-    zoomViewport.addEventListener(
+    // Ctrl+wheel zoom anywhere in window (outside lightbox) & Shift+wheel horizontal pan
+    window.addEventListener(
       'wheel',
       (e) => {
         if (!e.ctrlKey) return;
+        if (lightbox && !lightbox.hidden) return;
         e.preventDefault();
         const factor = Math.exp(-e.deltaY * 0.008);
         setZoom(currentZoom * factor, e.clientX, e.clientY);
       },
       { passive: false }
     );
+
+    zoomViewport.addEventListener(
+      'wheel',
+      (e) => {
+        if (!e.shiftKey || e.ctrlKey || currentZoom <= 1.001) return;
+        if (lightbox && !lightbox.hidden) return;
+        const delta = e.deltaY || e.deltaX;
+        if (!delta) return;
+        e.preventDefault();
+        zoomViewport.scrollLeft += delta;
+      },
+      { passive: false }
+    );
+
+    // Keyboard zoom shortcuts (Ctrl/Cmd + + / - / 0)
+    window.addEventListener('keydown', (e) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      if (lightbox && !lightbox.hidden) return;
+      if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        stepZoomIn();
+      } else if (e.key === '-' || e.key === '_') {
+        e.preventDefault();
+        stepZoomOut();
+      } else if (e.key === '0') {
+        e.preventDefault();
+        setZoom(1);
+      }
+    });
+
+    // Mouse drag pan when zoomed > 100%
+    let panActive = false;
+    let panDragged = false;
+    let panStartX = 0;
+    let panStartY = 0;
+    let panScrollLeft = 0;
+    let panScrollTop = 0;
+
+    zoomViewport.addEventListener('dragstart', (e) => {
+      if (currentZoom > 1.001) {
+        e.preventDefault();
+      }
+    });
+
+    zoomViewport.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || currentZoom <= 1.001) return;
+      if (lightbox && !lightbox.hidden) return;
+      if (e.target.closest('a, input, textarea, select, .video-controls')) return;
+      panActive = true;
+      panDragged = false;
+      panStartX = e.clientX;
+      panStartY = e.clientY;
+      panScrollLeft = zoomViewport.scrollLeft;
+      panScrollTop = window.scrollY;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!panActive) return;
+      const dx = e.clientX - panStartX;
+      const dy = e.clientY - panStartY;
+      if (!panDragged && Math.hypot(dx, dy) > 6) {
+        panDragged = true;
+        zoomViewport.classList.add('is-panning');
+      }
+      if (!panDragged) return;
+      zoomViewport.scrollLeft = panScrollLeft - dx;
+      window.scrollTo({ top: panScrollTop - dy, left: window.scrollX, behavior: 'instant' });
+    });
+
+    const endMousePan = () => {
+      if (!panActive) return;
+      const didDrag = panDragged;
+      panActive = false;
+      panDragged = false;
+      zoomViewport.classList.remove('is-panning');
+      if (didDrag) {
+        const blockClick = (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+        };
+        zoomViewport.addEventListener('click', blockClick, { capture: true, once: true });
+        window.setTimeout(() => {
+          zoomViewport.removeEventListener('click', blockClick, { capture: true });
+        }, 0);
+      }
+    };
+    window.addEventListener('pointerup', endMousePan);
+    window.addEventListener('pointercancel', endMousePan);
 
     if ('ResizeObserver' in window) {
       let zoomRafId = 0;

@@ -1654,6 +1654,22 @@ body.sidebar-open .preview-sidebar {
   -webkit-overflow-scrolling: touch;
 }
 
+@media (pointer: fine) {
+  .slides-zoom-viewport.is-pannable {
+    cursor: grab;
+  }
+
+  .slides-zoom-viewport.is-pannable img {
+    -webkit-user-drag: none;
+  }
+
+  .slides-zoom-viewport.is-panning,
+  .slides-zoom-viewport.is-panning * {
+    cursor: grabbing !important;
+    user-select: none !important;
+  }
+}
+
 .slides-zoom-sizer {
   width: 100%;
   max-width: 1280px;
