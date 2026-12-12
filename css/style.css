@@ -1639,6 +1639,10 @@ body.sidebar-open .preview-sidebar {
     left: calc(196px + 20px);
   }
 
+  body.sidebar-open .slide-hscroll-bar {
+    left: 196px;
+  }
+
   .preview-sidebar-backdrop {
     display: none !important;
   }
@@ -1796,6 +1800,54 @@ body.sidebar-open .preview-sidebar {
 .szc-btn:disabled {
   opacity: 0.35;
   cursor: default;
+}
+
+.slide-hscroll-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16px;
+  z-index: 75;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: rgba(30, 30, 32, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  scrollbar-color: rgba(255, 255, 255, 0.45) rgba(30, 30, 32, 0.92);
+  transition: left 0.24s ease;
+}
+
+.slide-hscroll-bar[hidden] {
+  display: none;
+}
+
+.slide-hscroll-spacer {
+  height: 1px;
+}
+
+.slide-hscroll-bar::-webkit-scrollbar {
+  height: 14px;
+}
+
+.slide-hscroll-bar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.slide-hscroll-bar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+.slide-hscroll-bar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.65);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+body.has-hscroll .slide-zoom-controls {
+  bottom: 26px;
 }
 
 @media (max-width: 639px) {

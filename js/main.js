@@ -432,6 +432,8 @@
   const zoomInBtn = document.getElementById('zoom-in-btn');
   const zoomOutBtn = document.getElementById('zoom-out-btn');
   const zoomResetBtn = document.getElementById('zoom-reset-btn');
+  const hscrollBar = document.getElementById('slide-hscroll-bar');
+  const hscrollSpacer = document.getElementById('slide-hscroll-spacer');
 
   if (zoomViewport && zoomSizer && zoomInner && zoomInBtn && zoomOutBtn && zoomResetBtn) {
     const MOBILE_BREAKPOINT = 960;
@@ -454,6 +456,23 @@
       return Math.min(getMaxZoom(), Math.max(getMinZoom(), Math.round(val * 100) / 100));
     }
 
+    let isSyncingHScroll = false;
+
+    function syncHorizontalScrollbar() {
+      if (!hscrollBar || !hscrollSpacer) return;
+      const overflow = zoomViewport.scrollWidth > zoomViewport.clientWidth + 1;
+      hscrollBar.hidden = !overflow;
+      document.body.classList.toggle('has-hscroll', overflow);
+      if (overflow) {
+        hscrollSpacer.style.width = `${zoomViewport.scrollWidth}px`;
+        isSyncingHScroll = true;
+        hscrollBar.scrollLeft = zoomViewport.scrollLeft;
+        window.requestAnimationFrame(() => {
+          isSyncingHScroll = false;
+        });
+      }
+    }
+
     function updateZoomControls() {
       zoomResetBtn.textContent = `${Math.round(currentZoom * 100)}%`;
       zoomOutBtn.disabled = currentZoom <= getMinZoom() + 0.001;
@@ -470,6 +489,7 @@
         zoomSizer.classList.remove('is-zoomed');
         zoomSizer.style.width = '';
         updateZoomControls();
+        syncHorizontalScrollbar();
         return;
       }
 
@@ -477,6 +497,7 @@
       zoomSizer.classList.add('is-zoomed');
       zoomSizer.style.width = `${Math.round(baseWidth * currentZoom)}px`;
       updateZoomControls();
+      syncHorizontalScrollbar();
     }
 
     function setZoom(nextZoom, anchorX, anchorY) {
@@ -619,6 +640,22 @@
     };
     window.addEventListener('pointerup', endMousePan);
     window.addEventListener('pointercancel', endMousePan);
+
+    if (hscrollBar) {
+      hscrollBar.addEventListener('scroll', () => {
+        if (isSyncingHScroll) return;
+        isSyncingHScroll = true;
+        zoomViewport.scrollLeft = hscrollBar.scrollLeft;
+        isSyncingHScroll = false;
+      });
+
+      zoomViewport.addEventListener('scroll', () => {
+        if (isSyncingHScroll || hscrollBar.hidden) return;
+        isSyncingHScroll = true;
+        hscrollBar.scrollLeft = zoomViewport.scrollLeft;
+        isSyncingHScroll = false;
+      });
+    }
 
     if ('ResizeObserver' in window) {
       let zoomRafId = 0;
