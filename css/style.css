@@ -1657,6 +1657,8 @@ body.sidebar-open .preview-sidebar {
 @media (pointer: fine) {
   .slides-zoom-viewport.is-pannable {
     cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   .slides-zoom-viewport.is-pannable img {
@@ -1667,6 +1669,7 @@ body.sidebar-open .preview-sidebar {
   .slides-zoom-viewport.is-panning * {
     cursor: grabbing !important;
     user-select: none !important;
+    -webkit-user-select: none !important;
   }
 }
 

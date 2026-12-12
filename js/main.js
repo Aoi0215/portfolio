@@ -593,6 +593,7 @@
       if (!panDragged && Math.hypot(dx, dy) > 6) {
         panDragged = true;
         zoomViewport.classList.add('is-panning');
+        window.getSelection()?.removeAllRanges();
       }
       if (!panDragged) return;
       zoomViewport.scrollLeft = panScrollLeft - dx;
