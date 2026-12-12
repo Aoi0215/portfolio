@@ -1618,7 +1618,7 @@ body.sidebar-open .preview-sidebar {
 .slides-zoom-viewport {
   width: 100%;
   overflow-x: auto;
-  overflow-y: visible;
+  overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
 }
 

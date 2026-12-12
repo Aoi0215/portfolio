@@ -425,7 +425,7 @@
     }
   }
 
-  // 6. Slide-Only Zoom (Buttons + Mobile Pinch + Trackpad Pinch + Mobile Fit-to-Width)
+  // 6. Slide-Only Zoom (Buttons + Trackpad Pinch + Mobile Fit-to-Width)
   const zoomViewport = document.getElementById('slides-zoom-viewport');
   const zoomSizer = document.getElementById('slides-zoom-sizer');
   const zoomInner = document.getElementById('slides-zoom-inner');
@@ -443,7 +443,7 @@
     }
 
     function getMinZoom() {
-      return isMobileFitMode() ? 1 : 0.5;
+      return 0.5;
     }
 
     function getMaxZoom() {
@@ -539,54 +539,18 @@
       { passive: false }
     );
 
-    // Touch 2-finger pinch inside slide area only
-    let pinchStartDist = 0;
-    let pinchStartZoom = 1;
-    let isPinching = false;
-
-    function getTouchDist(t1, t2) {
-      return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
-    }
-
-    zoomViewport.addEventListener(
-      'touchstart',
-      (e) => {
-        if (e.touches.length === 2) {
-          isPinching = true;
-          pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
-          pinchStartZoom = currentZoom;
-        }
-      },
-      { passive: true }
-    );
-
-    zoomViewport.addEventListener(
-      'touchmove',
-      (e) => {
-        if (!isPinching || e.touches.length !== 2 || pinchStartDist <= 0) return;
-        e.preventDefault();
-        const dist = getTouchDist(e.touches[0], e.touches[1]);
-        const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-        const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
-        setZoom(pinchStartZoom * (dist / pinchStartDist), midX, midY);
-      },
-      { passive: false }
-    );
-
-    const endPinch = (e) => {
-      if (e.touches.length < 2) {
-        isPinching = false;
-        pinchStartDist = 0;
-      }
-    };
-    zoomViewport.addEventListener('touchend', endPinch, { passive: true });
-    zoomViewport.addEventListener('touchcancel', endPinch, { passive: true });
-
     if ('ResizeObserver' in window) {
-      const zoomResizeObserver = new ResizeObserver(() => {
-        applyZoomLayout();
-      });
+      let zoomRafId = 0;
+      const scheduleZoomLayout = () => {
+        if (zoomRafId) return;
+        zoomRafId = window.requestAnimationFrame(() => {
+          zoomRafId = 0;
+          applyZoomLayout();
+        });
+      };
+      const zoomResizeObserver = new ResizeObserver(scheduleZoomLayout);
       zoomResizeObserver.observe(zoomViewport);
+      zoomResizeObserver.observe(zoomInner);
     } else {
       window.addEventListener('resize', () => {
         applyZoomLayout();
