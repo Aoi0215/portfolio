@@ -883,7 +883,18 @@ body {
     line-height: 1.55;
     display: grid;
     gap: 0.38cqw;
-    margin-bottom: 1.15cqw;
+    margin-bottom: 0.95cqw;
+  }
+
+  .stage-01 .s01-passion {
+    font-size: 1.15cqw;
+    line-height: 1.6;
+    color: var(--ink);
+    padding: 0.55cqw 0.95cqw;
+    margin-bottom: 1.1cqw;
+    border-left: 0.28cqw solid var(--stroke-box);
+    background: rgba(255, 255, 255, 0.52);
+    border-radius: 0 0.6cqw 0.6cqw 0;
   }
 
   .stage-01 .s01-topics-title {
