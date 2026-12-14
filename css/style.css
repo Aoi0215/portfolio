@@ -810,6 +810,12 @@ body {
     object-position: left center;
   }
 
+  .stage-01 .s01-photo .zoom-badge {
+    left: 14px;
+    right: auto;
+    bottom: 14px;
+  }
+
   .stage-01 .s01-content {
     position: absolute;
     left: 56.5%;

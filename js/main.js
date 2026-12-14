@@ -423,6 +423,10 @@
       );
       slideSections.forEach((sec) => slideObserver.observe(sec));
     }
+
+    if (window.innerWidth >= 960) {
+      setSidebarOpen(true);
+    }
   }
 
   // 6. Slide-Only Zoom (Buttons + Trackpad Pinch + Mobile Fit-to-Width)
