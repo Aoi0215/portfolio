@@ -437,11 +437,26 @@
                     <span class="zoom-badge">拡大</span>
                   </button>
 
-                  <button type="button" class="zoomable s08-phone" data-src="assets/images/phyzmo-3.webp"
-                    data-caption="Phyzmo：ゲーム画面と半透明UI">
-                    <img src="assets/images/phyzmo-3.webp" alt="Phyzmo スマホプレイ画面" loading="lazy">
-                    <span class="zoom-badge">拡大</span>
-                  </button>
+                  <div class="s08-phone phone-frame">
+                    <span class="phone-speaker" aria-hidden="true"></span>
+                    <div class="custom-video-player s08-video-player" data-video-player>
+                      <video id="phyzmo-demo-video" playsinline loop preload="metadata"
+                        poster="assets/images/phyzmo-video-poster.webp">
+                        <source src="assets/video/phyzmo-demo.mp4" type="video/mp4">
+                      </video>
+                      <div class="video-controls">
+                        <button type="button" class="vc-btn vc-play" aria-label="再生" data-vc-play>&#9654;</button>
+                        <span class="vc-time" data-vc-time>0:00 / 0:06</span>
+                        <input type="range" class="vc-seek" min="0" max="100" step="0.1" value="0" aria-label="再生位置"
+                          data-vc-seek>
+                        <button type="button" class="vc-btn vc-expand zoomable" data-type="video"
+                          data-src="assets/video/phyzmo-demo.mp4" data-video-target="phyzmo-demo-video"
+                          data-caption="Phyzmo：プレイ映像と半透明UI" aria-label="拡大して再生" title="拡大して再生">
+                          &#x2922; 拡大
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </section>
